@@ -87,6 +87,7 @@
 }
 
 .dates {
+  flex-basis: 100%;
   font-size: var(--fs-sm);
   color: rgb(248 249 246 / 0.55);
   font-variant-numeric: tabular-nums;
@@ -165,7 +166,11 @@
 
 @media (min-width: 48rem) {
   .columns {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr 1.4fr;
+  }
+
+  .contact {
+    white-space: nowrap;
   }
 }
 
