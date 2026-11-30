@@ -1,0 +1,48 @@
+.button {
+  position: fixed;
+  right: max(var(--sp-4), env(safe-area-inset-right));
+  bottom: max(var(--sp-4), env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 3.5rem;
+  padding: 0 1.05rem;
+  border-radius: var(--radius-pill);
+  background: var(--c-whatsapp);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -10px rgb(27 39 37 / 0.5);
+  transition:
+    transform var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.button:hover {
+  background: #17834a;
+  transform: translateY(-2px);
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+/* En móvil solo el icono, para no tapar contenido */
+.label {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .button {
+    right: var(--sp-6);
+    bottom: var(--sp-6);
+    padding: 0 1.35rem 0 1.15rem;
+  }
+
+  .label {
+    display: inline;
+  }
+}
