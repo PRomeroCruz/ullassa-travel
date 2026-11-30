@@ -22,10 +22,11 @@ const facts = [
   { value: String(trips.length), label: "viajes de autor programados" },
 ];
 
+/** La primera foto (vertical) ocupa dos filas; las otras dos, apaisadas, van a su derecha. */
 const photos = [
-  { src: "/images/eva/eva-montana.webp", alt: "Eva con su perro en lo alto de una montaña", width: 320, height: 335 },
-  { src: "/images/eva/eva-mirador.webp", alt: "Eva sonriendo en un mirador", width: 768, height: 576 },
-  { src: "/images/eva/eva-peru.webp", alt: "Eva con los brazos abiertos en Sacsayhuamán, Perú", width: 694, height: 1024 },
+  { src: "/images/eva/eva-peru.webp", alt: "Eva con los brazos abiertos en Sacsayhuamán, Perú", sizes: "(min-width: 48rem) 40vw, 90vw", position: "center" },
+  { src: "/images/eva/eva-mirador.webp", alt: "Eva sonriendo en un mirador", sizes: "(min-width: 48rem) 55vw, 90vw", position: "center 30%" },
+  { src: "/images/grupos/grupo-desierto.webp", alt: "Uno de los grupos de Ullassa celebrando en las dunas del desierto", sizes: "(min-width: 48rem) 55vw, 90vw", position: "center 60%" },
 ];
 
 export default function AboutPage() {
@@ -88,8 +89,9 @@ export default function AboutPage() {
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                sizes="(min-width: 48rem) 30vw, 90vw"
+                sizes={photo.sizes}
                 className={styles.photoImage}
+                style={{ objectPosition: photo.position }}
               />
             </figure>
           ))}
