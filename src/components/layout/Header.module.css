@@ -1,0 +1,336 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-h);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.solid {
+  background: rgb(236 238 233 / 0.92);
+  border-bottom-color: var(--c-linea);
+  backdrop-filter: saturate(1.4) blur(10px);
+}
+
+/* Con el menú móvil abierto: fondo opaco y SIN backdrop-filter,
+   porque este crearía un nuevo contexto y el menú "fixed" no ocuparía la pantalla. */
+.header.menuOpen {
+  background: var(--c-niebla);
+  border-bottom-color: var(--c-linea);
+  backdrop-filter: none;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.brand {
+  display: inline-flex;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Botón hamburguesa (móvil) ---------- */
+
+.toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.toggleLines,
+.toggleLines::before,
+.toggleLines::after {
+  display: block;
+  width: 1.4rem;
+  height: 1.5px;
+  background: currentColor;
+  transition:
+    transform var(--dur) var(--ease),
+    opacity var(--dur) var(--ease);
+}
+
+.toggleLines {
+  position: relative;
+}
+
+.toggleLines::before,
+.toggleLines::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.toggleLines::before {
+  transform: translateY(-6px);
+}
+
+.toggleLines::after {
+  transform: translateY(6px);
+}
+
+.toggleOpen .toggleLines {
+  background: transparent;
+}
+
+.toggleOpen .toggleLines::before {
+  background: var(--c-pizarra);
+  transform: rotate(45deg);
+}
+
+.toggleOpen .toggleLines::after {
+  background: var(--c-pizarra);
+  transform: rotate(-45deg);
+}
+
+/* ---------- Navegación (móvil primero) ---------- */
+
+.nav {
+  position: fixed;
+  inset: var(--header-h) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  padding: var(--sp-5) var(--gutter) var(--sp-7);
+  overflow-y: auto;
+  background: var(--c-niebla);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.5rem);
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    visibility 0s linear var(--dur);
+}
+
+.navOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.list > li {
+  border-bottom: 1px solid var(--c-linea);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--sp-4) 0;
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-lg);
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: left;
+}
+
+.active {
+  color: var(--c-laguna);
+}
+
+.chevron {
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--dur) var(--ease);
+}
+
+.dropdown:has(.submenuOpen) .chevron {
+  transform: rotate(180deg);
+}
+
+/* Submenú de viajes: acordeón en móvil */
+.submenu {
+  display: none;
+  padding-bottom: var(--sp-4);
+}
+
+.submenuOpen {
+  display: block;
+}
+
+.submenuTitle {
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--c-musgo);
+}
+
+.trips {
+  display: flex;
+  flex-direction: column;
+}
+
+.trip {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-2) 0;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.tripName {
+  font-weight: 600;
+}
+
+.tripDates {
+  font-size: var(--fs-sm);
+  color: var(--c-musgo);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.trip:hover .tripName {
+  color: var(--c-laguna);
+}
+
+.allTrips {
+  display: inline-block;
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-laguna);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--c-laguna);
+  color: var(--c-papel);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.cta:hover {
+  background: var(--c-laguna-oscura);
+}
+
+/* ---------- Escritorio ---------- */
+
+@media (min-width: 60rem) {
+  .toggle {
+    display: none;
+  }
+
+  .nav {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-6);
+    padding: 0;
+    overflow: visible;
+    background: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .list {
+    flex-direction: row;
+    gap: var(--sp-5);
+  }
+
+  .list > li {
+    position: relative;
+    border-bottom: 0;
+  }
+
+  .link {
+    gap: 0.4rem;
+    padding: var(--sp-2) 0;
+    font-family: inherit;
+    font-size: var(--fs-base);
+    font-weight: 500;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--dur) var(--ease);
+  }
+
+  .link:hover,
+  .active {
+    background-size: 100% 1px;
+  }
+
+  /* Submenú: panel flotante en escritorio */
+  .submenu {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    left: -1.5rem;
+    display: block;
+    width: 22rem;
+    padding: var(--sp-5);
+    background: var(--c-papel);
+    border: 1px solid var(--c-linea);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-menu);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.35rem);
+    transition:
+      opacity var(--dur) var(--ease),
+      transform var(--dur) var(--ease),
+      visibility 0s linear var(--dur);
+  }
+
+  /* Puente invisible para no perder el hover entre el botón y el panel */
+  .submenu::before {
+    content: "";
+    position: absolute;
+    inset: -0.7rem 0 auto;
+    height: 0.7rem;
+  }
+
+  .submenuOpen {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity var(--dur) var(--ease),
+      transform var(--dur) var(--ease);
+  }
+
+  .trips li + li {
+    border-top: 1px solid var(--c-linea);
+  }
+
+  .trip {
+    padding: var(--sp-3) 0;
+  }
+
+  .cta {
+    padding: 0.6rem 1.25rem;
+  }
+}
