@@ -10,6 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     { url: site.url, changeFrequency: "weekly", priority: 1 },
     { url: `${site.url}/viajes-de-autor`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${site.url}/viajes-a-medida`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${site.url}/sobre-mi`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${site.url}/contacto`, changeFrequency: "monthly", priority: 0.6 },
   ];
 
   const tripPages: MetadataRoute.Sitemap = trips.map((trip) => ({

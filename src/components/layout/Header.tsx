@@ -75,7 +75,10 @@ export default function Header() {
 
   // En páginas con foto a pantalla completa (portada y fichas de viaje), la cabecera
   // va transparente y en blanco sobre la foto hasta hacer scroll
-  const hasPhotoHero = pathname === "/" || /^\/viajes-de-autor\/[^/]+$/.test(pathname);
+  const hasPhotoHero =
+    pathname === "/" ||
+    pathname === "/viajes-a-medida" ||
+    /^\/viajes-de-autor\/[^/]+$/.test(pathname);
   const overHero = hasPhotoHero && !scrolled && !menuOpen;
   const headerClass = [
     styles.header,
