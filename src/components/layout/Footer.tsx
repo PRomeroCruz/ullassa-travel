@@ -92,7 +92,7 @@ export default function Footer() {
       </div>
 
       <div className={`container ${styles.bottom}`}>
-        <Logo inverted />
+        <Logo light />
         <p className={styles.copy}>© {year} {site.name}</p>
         <nav aria-label="Información legal">
           <ul className={styles.legal}>
