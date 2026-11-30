@@ -1,0 +1,242 @@
+/* Cabecera azul, como los carteles de Ullassa */
+.hero {
+  margin-top: calc(var(--header-h) * -1);
+  padding-block: calc(var(--header-h) + var(--sp-7)) calc(var(--sp-8) + 2rem);
+  background:
+    radial-gradient(circle at 85% 20%, rgb(212 154 42 / 0.3), transparent 35%),
+    var(--c-brand);
+  color: #fff;
+}
+
+.heroContent {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.kicker {
+  margin-top: var(--sp-5);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-accent);
+}
+
+.title {
+  font-size: clamp(3rem, 1.6rem + 6vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.subtitle {
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-lg);
+  font-style: italic;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.facts {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: calc(var(--sp-8) * -1);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-menu);
+}
+
+.facts div {
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.facts div:nth-child(odd) {
+  border-right: 1px solid var(--c-line);
+}
+
+.facts div:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--c-line);
+}
+
+.facts dt {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+.facts dd {
+  margin: var(--sp-1) 0 0;
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-md);
+  line-height: 1.25;
+}
+
+.layout {
+  display: grid;
+  gap: var(--sp-8);
+  padding-block: var(--sp-8) var(--sp-9);
+}
+
+.block + .block {
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-8);
+  border-top: 1px solid var(--c-line);
+}
+
+.blockTitle {
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-xl);
+}
+
+.blockLead {
+  margin-bottom: var(--sp-5);
+  color: var(--c-ink-soft);
+}
+
+.intro {
+  max-width: 60ch;
+  font-size: var(--fs-md);
+  line-height: 1.65;
+}
+
+.checklist {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.checklist li {
+  position: relative;
+  padding-left: var(--sp-6);
+}
+
+.checklist li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: rgb(30 53 85 / 0.1);
+  color: var(--c-brand);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.small {
+  margin-top: var(--sp-5);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+.card {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-menu);
+}
+
+.cardTitle {
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+}
+
+.cardText {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 3rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.primary {
+  background: var(--c-whatsapp);
+  color: #fff;
+}
+
+.primary:hover {
+  background: #17834a;
+}
+
+.secondary {
+  border: 1.5px solid var(--c-line);
+}
+
+.secondary:hover {
+  border-color: var(--c-brand);
+}
+
+.icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.others {
+  padding-block: var(--sp-9);
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-line);
+}
+
+.othersTitle {
+  margin-bottom: var(--sp-7);
+  font-size: var(--fs-2xl);
+}
+
+.othersGrid {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+@media (min-width: 40rem) {
+  .othersGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .facts div {
+    padding: var(--sp-5) var(--sp-6);
+  }
+
+  .facts div:nth-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .facts div:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .facts div + div {
+    border-left: 1px solid var(--c-line);
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: var(--sp-9);
+  }
+
+  .aside {
+    position: sticky;
+    top: calc(var(--header-h) + var(--sp-5));
+    align-self: start;
+  }
+}

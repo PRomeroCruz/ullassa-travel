@@ -1,0 +1,137 @@
+/**
+ * Viajes por libre: vuelo + hotel + traslados, sin grupo ni fechas cerradas.
+ * Precios por persona en euros, sacados de los carteles de Ullassa (enero–junio 2027).
+ */
+
+export type Airport = "Barcelona" | "Bilbao" | "Madrid" | "Málaga" | "Sevilla" | "Valencia";
+
+export type PackageHotel = {
+  name: string;
+  /** SA: solo alojamiento. AD: alojamiento y desayuno. */
+  board: "SA" | "AD";
+  /** Precio desde, por aeropuerto de salida. Si falta un aeropuerto, no hay salida desde ahí. */
+  prices: Partial<Record<Airport, number>>;
+};
+
+export type TravelPackage = {
+  slug: string;
+  destination: string;
+  subtitle: string;
+  season: string;
+  days: number;
+  nights: number;
+  airline: string;
+  airports: Airport[];
+  intro: string;
+  included: string[];
+  hotels: PackageHotel[];
+  /** Foto, dentro de /public. Si falta, la tarjeta usa el fondo de marca. */
+  image?: string;
+};
+
+export const BOARD_LABEL: Record<PackageHotel["board"], string> = {
+  SA: "Solo alojamiento",
+  AD: "Alojamiento y desayuno",
+};
+
+export const packages: TravelPackage[] = [
+  {
+    slug: "azores",
+    destination: "Azores",
+    subtitle: "São Miguel, Portugal",
+    season: "Enero–junio 2027",
+    days: 8,
+    nights: 7,
+    airline: "Vuelos TAP vía Lisboa",
+    airports: ["Barcelona", "Bilbao", "Madrid", "Málaga", "Sevilla", "Valencia"],
+    intro:
+      "Lagos volcánicos, cascadas y naturaleza en estado puro en la isla de São Miguel. Tú eliges las fechas y el hotel; nosotros nos ocupamos de vuelos, alojamiento y traslados.",
+    included: [
+      "Vuelos y tasas",
+      "Maleta facturada de 23 kg",
+      "7 noches de hotel",
+      "Traslados aeropuerto–hotel–aeropuerto",
+      "Seguro de viaje",
+    ],
+    hotels: [
+      { name: "The Lince Azores 4*", board: "AD", prices: { Barcelona: 699, Bilbao: 759, Madrid: 679, Málaga: 619, Sevilla: 669, Valencia: 729 } },
+      { name: "MS Vila Nova 3*", board: "SA", prices: { Barcelona: 519, Bilbao: 559, Madrid: 479, Málaga: 559, Sevilla: 549, Valencia: 549 } },
+      { name: "Canadiano Urban Nature 3*", board: "AD", prices: { Barcelona: 549, Bilbao: 609, Madrid: 529, Málaga: 609, Sevilla: 589, Valencia: 579 } },
+      { name: "Solar do Conde Garden 3*", board: "SA", prices: { Barcelona: 469, Bilbao: 519, Madrid: 439, Málaga: 519, Sevilla: 499, Valencia: 499 } },
+      { name: "Acorsonho Apt. Turísticos 4*", board: "SA", prices: { Barcelona: 519, Bilbao: 569, Madrid: 489, Málaga: 569, Sevilla: 559, Valencia: 549 } },
+      { name: "VIP Executive Azores 4*", board: "SA", prices: { Barcelona: 549, Bilbao: 589, Madrid: 509, Málaga: 599, Sevilla: 579, Valencia: 579 } },
+      { name: "VIP Executive Ponta Delgada 4*", board: "AD", prices: { Barcelona: 549, Bilbao: 599, Madrid: 519, Málaga: 599, Sevilla: 589, Valencia: 579 } },
+      { name: "Neat Avenida 3*", board: "SA", prices: { Barcelona: 559, Bilbao: 609, Madrid: 529, Málaga: 629, Sevilla: 599, Valencia: 599 } },
+      { name: "Vale do Navio 4*", board: "AD", prices: { Barcelona: 579, Bilbao: 619, Madrid: 549, Málaga: 629, Sevilla: 609, Valencia: 609 } },
+    ],
+  },
+  {
+    slug: "madeira",
+    destination: "Madeira",
+    subtitle: "Portugal",
+    season: "Enero–junio 2027",
+    days: 8,
+    nights: 7,
+    airline: "Vuelos TAP vía Lisboa",
+    airports: ["Barcelona", "Bilbao", "Málaga", "Sevilla", "Valencia"],
+    intro:
+      "Montañas sobre el mar, senderos entre nubes y el encanto de Funchal. Un viaje por libre con todo lo importante resuelto: vuelos, hotel y traslados.",
+    included: [
+      "Vuelos y tasas aeroportuarias",
+      "Maleta facturada de 23 kg",
+      "7 noches en hotel de 3 o 4 estrellas",
+      "Traslados aeropuerto–hotel–aeropuerto",
+      "Seguro de viaje",
+    ],
+    hotels: [
+      { name: "Dorisol Estrelicia 3*", board: "AD", prices: { Barcelona: 589, Bilbao: 639, Málaga: 629, Sevilla: 629, Valencia: 619 } },
+      { name: "Santa Cruz Village 4*", board: "AD", prices: { Barcelona: 659, Bilbao: 709, Málaga: 719, Sevilla: 739, Valencia: 739 } },
+      { name: "Allegro Madeira – Adults Only 4*", board: "AD", prices: { Barcelona: 799, Bilbao: 839, Málaga: 849, Sevilla: 859, Valencia: 829 } },
+      { name: "Muthu Raga Madeira 4*", board: "SA", prices: { Barcelona: 559, Bilbao: 599, Málaga: 609, Sevilla: 839, Valencia: 839 } },
+      { name: "Hotel do Campo 4*", board: "AD", prices: { Barcelona: 799, Bilbao: 849, Málaga: 849, Sevilla: 839, Valencia: 829 } },
+      { name: "Garajau Madeira 3*", board: "SA", prices: { Barcelona: 499, Bilbao: 559, Málaga: 559, Sevilla: 569, Valencia: 539 } },
+      { name: "The Editory Garden Carmo Funchal 3*", board: "SA", prices: { Barcelona: 649, Bilbao: 709, Málaga: 719, Sevilla: 699, Valencia: 699 } },
+    ],
+  },
+  {
+    slug: "cabo-verde",
+    destination: "Cabo Verde",
+    subtitle: "Playas del Atlántico",
+    season: "Enero–junio 2027",
+    days: 8,
+    nights: 7,
+    airline: "Vuelos TAP vía Lisboa",
+    airports: ["Barcelona", "Bilbao", "Madrid", "Málaga", "Sevilla", "Valencia"],
+    intro:
+      "Sol, aguas turquesa y ritmo isleño frente al Atlántico. Elige entre hoteles de 3 a 5 estrellas y te organizamos vuelos, alojamiento y traslados.",
+    included: [
+      "Vuelos, tasas aeroportuarias y TSA",
+      "Maleta facturada de 23 kg",
+      "7 noches en hotel de 3 a 5 estrellas",
+      "Traslados aeropuerto–hotel–aeropuerto",
+      "Seguro de viaje",
+    ],
+    hotels: [
+      { name: "Hotel Porto Antigo 3*", board: "SA", prices: { Barcelona: 589, Bilbao: 649, Madrid: 589, Málaga: 639, Sevilla: 639, Valencia: 799 } },
+      { name: "Hotel Da Luz 3*", board: "AD", prices: { Barcelona: 699, Bilbao: 749, Madrid: 699, Málaga: 749, Sevilla: 749, Valencia: 899 } },
+      { name: "Hotel LIVVO Budha Beach 4*", board: "AD", prices: { Barcelona: 779, Bilbao: 799, Madrid: 779, Málaga: 799, Sevilla: 799, Valencia: 979 } },
+      { name: "Oasis Salinas Sea 5*", board: "AD", prices: { Barcelona: 919, Bilbao: 969, Madrid: 929, Málaga: 969, Sevilla: 969, Valencia: 1129 } },
+      { name: "Ouril Pontao Hotel 3*", board: "AD", prices: { Barcelona: 699, Bilbao: 749, Madrid: 699, Málaga: 749, Sevilla: 749, Valencia: 899 } },
+      { name: "Hotel Dunas de Sal 4*", board: "AD", prices: { Barcelona: 749, Bilbao: 829, Madrid: 749, Málaga: 829, Sevilla: 829, Valencia: 959 } },
+      { name: "Hotel Morabeza 4*", board: "AD", prices: { Barcelona: 949, Bilbao: 999, Madrid: 949, Málaga: 999, Sevilla: 999, Valencia: 1159 } },
+      { name: "Murdeira Village Resort 3*", board: "AD", prices: { Barcelona: 749, Bilbao: 799, Madrid: 749, Málaga: 799, Sevilla: 799, Valencia: 959 } },
+    ],
+  },
+];
+
+/** Precio más bajo de un paquete, en cualquier hotel y aeropuerto ("desde"). */
+export function lowestPrice(pkg: TravelPackage, airport?: Airport): number {
+  const values = pkg.hotels.flatMap((hotel) =>
+    airport ? [hotel.prices[airport]] : Object.values(hotel.prices),
+  );
+  return Math.min(...values.filter((value): value is number => typeof value === "number"));
+}
+
+export function getPackage(slug: string): TravelPackage | undefined {
+  return packages.find((pkg) => pkg.slug === slug);
+}
