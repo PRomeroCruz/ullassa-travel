@@ -1,0 +1,109 @@
+.page {
+  padding-bottom: var(--sp-9);
+}
+
+.header {
+  padding-block: var(--sp-7) var(--sp-6);
+}
+
+.title {
+  max-width: 20ch;
+  margin-top: var(--sp-5);
+  font-size: var(--fs-2xl);
+}
+
+.updated {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+.body {
+  border-top: 1px solid var(--c-line);
+  padding-top: var(--sp-7);
+}
+
+/* Texto largo: líneas cortas, buen interlineado y jerarquía clara */
+.prose {
+  max-width: 68ch;
+  line-height: 1.75;
+}
+
+.prose h2 {
+  margin-top: var(--sp-7);
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-lg);
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose p + p,
+.prose p + ul,
+.prose ul + p,
+.prose table + p {
+  margin-top: var(--sp-4);
+}
+
+.prose ul {
+  display: grid;
+  gap: var(--sp-2);
+  padding-left: 1.2rem;
+}
+
+.prose a {
+  color: var(--c-brand);
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose dl {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-5);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+}
+
+.prose dl div {
+  display: grid;
+  gap: 0 var(--sp-4);
+}
+
+.prose dt {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+.prose dd {
+  margin: 0;
+}
+
+.prose table {
+  width: 100%;
+  margin-top: var(--sp-4);
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.prose th,
+.prose td {
+  padding: var(--sp-3);
+  border-bottom: 1px solid var(--c-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+  .prose dl div {
+    grid-template-columns: 10rem 1fr;
+  }
+}

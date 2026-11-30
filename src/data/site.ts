@@ -30,6 +30,16 @@ export const site = {
     { network: "facebook", label: "Facebook", href: "https://www.facebook.com/ullassatravel" },
     { network: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@ullassa.travel" },
   ] satisfies { network: SocialNetwork; label: string; href: string }[],
+  /** Datos legales del titular (aparecen en el aviso legal y la política de privacidad). */
+  legal: {
+    owner: "Eva María García Jiménez",
+    tradeName: "Ullassa Travel",
+    nif: "77329969J",
+    address: "Calle Mijas, 5, 23005 Jaén (España)",
+    license: "C.I.AN. 23.8114-2",
+    privacyEmail: "lopd@ullassatravel.com",
+    updatedAt: "30 de noviembre de 2026",
+  },
   developer: {
     name: "Pablo Romero Cruz",
     url: "https://www.linkedin.com/in/pablo-romero-cruz-708b95419",
@@ -46,5 +56,5 @@ export const legalNav: NavItem[] = [
   { label: "Aviso legal", href: "/aviso-legal" },
   { label: "Privacidad", href: "/politica-de-privacidad" },
   { label: "Cookies", href: "/politica-de-cookies" },
-  { label: "Condiciones", href: "/terminos-y-condiciones" },
+  { label: "Condiciones generales", href: "/condiciones-generales" },
 ];
