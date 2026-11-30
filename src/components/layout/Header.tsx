@@ -20,8 +20,13 @@ export default function Header() {
   // Fondo sólido al hacer scroll
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
+    // Comprobación inicial por si la página se recarga a mitad de scroll
+    const frame = requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   // Bloquear el scroll de la página con el menú móvil abierto
@@ -67,13 +72,20 @@ export default function Header() {
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
+  // En la portada, la cabecera va transparente y en blanco sobre la foto hasta hacer scroll
+  const overHero = pathname === "/" && !scrolled && !menuOpen;
+  const headerClass = [
+    styles.header,
+    scrolled ? styles.solid : "",
+    menuOpen ? styles.menuOpen : "",
+    overHero ? styles.overHero : "",
+  ].join(" ");
+
   return (
-    <header
-      className={`${styles.header} ${scrolled ? styles.solid : ""} ${menuOpen ? styles.menuOpen : ""}`}
-    >
+    <header className={headerClass}>
       <div className={`container ${styles.inner}`}>
         <Link href="/" className={styles.brand} onClick={closeAll} aria-label={`${site.name}, inicio`}>
-          <Logo />
+          <Logo light={overHero} alt="" />
         </Link>
 
         <button
