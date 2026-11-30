@@ -35,6 +35,10 @@
   background: var(--c-ink-soft);
 }
 
+.landscape {
+  aspect-ratio: 3 / 2;
+}
+
 .image {
   object-fit: cover;
   transition: transform 600ms var(--ease);
@@ -42,19 +46,6 @@
 
 .card:hover .image {
   transform: scale(1.04);
-}
-
-/* Hueco provisional hasta tener la foto del viaje */
-.placeholder {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: end start;
-  padding: var(--sp-5);
-  font-family: var(--ff-display), Georgia, serif;
-  font-size: var(--fs-xl);
-  line-height: 1;
-  color: rgb(250 251 252 / 0.35);
 }
 
 .name {
@@ -93,7 +84,19 @@
 }
 
 .meta {
-  margin-top: var(--sp-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--c-line);
   font-size: var(--fs-sm);
   color: var(--c-ink-soft);
+}
+
+.price {
+  font-weight: 600;
+  color: var(--c-ink);
+  font-variant-numeric: tabular-nums;
 }

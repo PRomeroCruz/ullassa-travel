@@ -1,6 +1,6 @@
 import Link from "next/link";
 import TripCard from "@/components/trips/TripCard";
-import { trips } from "@/data/site";
+import { trips } from "@/data/trips";
 import styles from "./UpcomingTrips.module.css";
 
 export default function UpcomingTrips() {

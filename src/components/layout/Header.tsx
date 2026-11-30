@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { mainNav, site, trips } from "@/data/site";
+import { mainNav, site } from "@/data/site";
+import { trips } from "@/data/trips";
 import { formatDateRange } from "@/lib/format";
 import Logo from "./Logo";
 import styles from "./Header.module.css";
@@ -72,8 +73,10 @@ export default function Header() {
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-  // En la portada, la cabecera va transparente y en blanco sobre la foto hasta hacer scroll
-  const overHero = pathname === "/" && !scrolled && !menuOpen;
+  // En páginas con foto a pantalla completa (portada y fichas de viaje), la cabecera
+  // va transparente y en blanco sobre la foto hasta hacer scroll
+  const hasPhotoHero = pathname === "/" || /^\/viajes-de-autor\/[^/]+$/.test(pathname);
+  const overHero = hasPhotoHero && !scrolled && !menuOpen;
   const headerClass = [
     styles.header,
     scrolled ? styles.solid : "",

@@ -1,16 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Trip } from "@/data/site";
-import { formatDateRange, tripLength } from "@/lib/format";
+import type { Trip } from "@/data/trips";
+import { formatDateRange, formatPrice } from "@/lib/format";
 import styles from "./TripCard.module.css";
+
+const SIZES_PORTRAIT = "(min-width: 64rem) 25vw, (min-width: 40rem) 45vw, 80vw";
+const SIZES_LANDSCAPE = "(min-width: 40rem) 50vw, 90vw";
 
 type TripCardProps = {
   trip: Trip;
+  /** Nivel del título según dónde se use la tarjeta (h2 en el listado, h3 en la portada). */
+  headingLevel?: "h2" | "h3";
+  /** "landscape" para tarjetas anchas, como en el listado de viajes. */
+  shape?: "portrait" | "landscape";
 };
 
-/** Tarjeta de viaje: se usa en la portada y en el listado de viajes de autor. */
-export default function TripCard({ trip }: TripCardProps) {
-  const days = tripLength(trip.startDate, trip.endDate);
+/** Tarjeta de viaje: se usa en la portada, en el listado y en "Otros viajes". */
+export default function TripCard({ trip, headingLevel = "h3", shape = "portrait" }: TripCardProps) {
+  const Heading = headingLevel;
 
   return (
     <article className={styles.card}>
@@ -18,29 +25,27 @@ export default function TripCard({ trip }: TripCardProps) {
         <time dateTime={trip.startDate}>{formatDateRange(trip.startDate, trip.endDate)}</time>
       </p>
 
-      <div className={styles.media}>
-        {trip.image ? (
-          <Image
-            src={trip.image}
-            alt=""
-            fill
-            sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 45vw, 80vw"
-            className={styles.image}
-          />
-        ) : (
-          <span className={styles.placeholder} aria-hidden="true">
-            {trip.destination}
-          </span>
-        )}
+      <div className={`${styles.media} ${shape === "landscape" ? styles.landscape : ""}`}>
+        <Image
+          src={trip.image}
+          alt=""
+          fill
+          sizes={shape === "landscape" ? SIZES_LANDSCAPE : SIZES_PORTRAIT}
+          className={styles.image}
+          style={{ objectPosition: trip.imagePosition }}
+        />
       </div>
 
-      <h3 className={styles.name}>
+      <Heading className={styles.name}>
         <Link href={`/viajes-de-autor/${trip.slug}`} className={styles.link}>
           {trip.destination}
         </Link>
-      </h3>
+      </Heading>
       <p className={styles.subtitle}>{trip.subtitle}</p>
-      <p className={styles.meta}>{days} días</p>
+      <p className={styles.meta}>
+        <span>{trip.days} días</span>
+        <span className={styles.price}>{formatPrice(trip.price)}</span>
+      </p>
     </article>
   );
 }

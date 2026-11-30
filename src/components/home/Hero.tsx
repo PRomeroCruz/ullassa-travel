@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import ButtonLink from "@/components/ui/ButtonLink";
-import { trips } from "@/data/site";
+import { trips } from "@/data/trips";
 import { formatDateRange } from "@/lib/format";
 import styles from "./Hero.module.css";
 
@@ -16,7 +16,7 @@ const SLIDE_SECONDS = 7;
  * así que no hace falta ningún setInterval.
  */
 export default function Hero() {
-  const slides = trips.filter((trip) => trip.image);
+  const slides = trips;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -35,13 +35,14 @@ export default function Hero() {
             className={`${styles.slide} ${index === active ? styles.slideActive : ""}`}
           >
             <Image
-              src={trip.image!}
+              src={trip.image}
               alt=""
               fill
               sizes="100vw"
               loading="eager"
               fetchPriority={index === 0 ? "high" : "low"}
               className={styles.image}
+              style={{ objectPosition: trip.imagePosition }}
             />
           </div>
         ))}

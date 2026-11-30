@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { legalNav, mainNav, site, trips } from "@/data/site";
+import { legalNav, mainNav, site } from "@/data/site";
+import { trips } from "@/data/trips";
 import { formatDateRange } from "@/lib/format";
 import SocialIcon from "@/components/icons/SocialIcon";
 import Logo from "./Logo";
