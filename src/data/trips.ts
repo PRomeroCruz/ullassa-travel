@@ -267,6 +267,13 @@ export const trips: Trip[] = [
     title: "China de leyenda",
     subtitle: "Las montañas de Avatar y los pueblos del Fénix",
     category: "Circuito en grupo",
+    image: "/images/viajes/china-zhangjiajie.webp",
+    imageCredit: "Joshua Sortino",
+    gallery: [
+      { src: "/images/viajes/china-de-leyenda/teleferico-tianmen.webp", alt: "Teleférico entre los acantilados de la montaña Tianmen", width: 1600, height: 1067, credit: "Emanuele Bono" },
+      { src: "/images/viajes/china-de-leyenda/puente-de-cristal.webp", alt: "Puente de cristal sobre el Gran Cañón de Zhangjiajie", width: 1600, height: 1051, credit: "Sergio Kian" },
+      { src: "/images/viajes/china-de-leyenda/carretera-tianmen.webp", alt: "Carretera de las 99 curvas en la montaña Tianmen", width: 1067, height: 1600, credit: "Texco Kwok" },
+    ],
     startDate: "2027-06-15",
     endDate: "2027-06-28",
     days: 14,
