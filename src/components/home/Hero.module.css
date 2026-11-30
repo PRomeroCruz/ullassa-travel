@@ -1,0 +1,135 @@
+.hero {
+  padding-block: var(--sp-6) var(--sp-8);
+}
+
+.inner {
+  display: grid;
+  gap: var(--sp-7);
+  align-items: center;
+}
+
+.title {
+  max-width: 15ch;
+  font-size: clamp(2.6rem, 1.4rem + 4.4vw, 5.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 44ch;
+  margin-top: var(--sp-5);
+  font-size: var(--fs-md);
+  color: var(--c-musgo);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-6);
+}
+
+/* ---------- Imagen en arco ---------- */
+
+.media {
+  position: relative;
+  width: min(100%, 30rem);
+  justify-self: center;
+}
+
+.arch {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 999px 999px var(--radius-md) var(--radius-md);
+  background: var(--c-musgo);
+  animation: rise 1.1s var(--ease) both;
+}
+
+.image {
+  object-fit: cover;
+}
+
+/* Único movimiento automático de la página: la imagen "amanece" de abajo arriba */
+@keyframes rise {
+  from {
+    clip-path: inset(100% 0 0 0 round 999px 999px var(--radius-md) var(--radius-md));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px 999px var(--radius-md) var(--radius-md));
+  }
+}
+
+/* Tarjeta "Próxima salida" sobre la imagen */
+.next {
+  position: absolute;
+  left: calc(var(--sp-5) * -1);
+  bottom: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--c-papel);
+  border: 1px solid var(--c-linea);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-menu);
+}
+
+.nextLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--c-musgo);
+}
+
+.nextLabel::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--c-ocre);
+}
+
+.nextLink {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+.nextLink strong {
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-lg);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.nextLink span {
+  font-variant-numeric: tabular-nums;
+}
+
+.nextLink:hover strong {
+  color: var(--c-laguna);
+}
+
+@media (max-width: 39.99rem) {
+  .next {
+    left: var(--sp-4);
+    bottom: var(--sp-4);
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    padding-block: var(--sp-7) var(--sp-9);
+  }
+
+  .inner {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--sp-8);
+  }
+
+  .media {
+    justify-self: end;
+  }
+}
