@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import Analytics from "@/components/consent/Analytics";
+import CookieBanner from "@/components/consent/CookieBanner";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
@@ -36,6 +38,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="contenido">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <CookieBanner />
+        <Analytics />
       </body>
     </html>
   );

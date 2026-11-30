@@ -1,0 +1,21 @@
+.link {
+  font-size: inherit;
+  color: inherit;
+}
+
+.link:hover {
+  color: var(--c-accent);
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.6rem 1.25rem;
+  border: 1.5px solid var(--c-brand);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  color: var(--c-brand);
+}
+
+.button:hover {
+  background: rgb(30 53 85 / 0.06);
+}

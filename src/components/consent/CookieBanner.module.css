@@ -1,0 +1,125 @@
+.banner {
+  position: fixed;
+  left: var(--sp-3);
+  right: var(--sp-3);
+  bottom: var(--sp-3);
+  z-index: 70;
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+  box-shadow: 0 20px 50px -20px rgb(19 35 58 / 0.45);
+  animation: slide-up 400ms var(--ease) both;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.title {
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-md);
+}
+
+.text {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+.text a {
+  color: var(--c-ink);
+}
+
+.settings {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: var(--sp-4) 0 0;
+  border: 0;
+  border-top: 1px solid var(--c-line);
+}
+
+.option {
+  display: flex;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.option input {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+  accent-color: var(--c-brand);
+}
+
+.option strong {
+  display: block;
+  font-weight: 600;
+}
+
+.optionText {
+  color: var(--c-ink-soft);
+}
+
+/* Aceptar y Rechazar con el mismo tamaño y peso */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.primary,
+.secondary {
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.primary {
+  background: var(--c-brand);
+  color: var(--c-surface);
+}
+
+.primary:hover {
+  background: var(--c-brand-dark);
+}
+
+.secondary {
+  border: 1.5px solid var(--c-brand);
+  color: var(--c-brand);
+}
+
+.secondary:hover {
+  background: rgb(30 53 85 / 0.06);
+}
+
+.link {
+  justify-self: center;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+  text-decoration: underline;
+}
+
+@media (min-width: 40rem) {
+  .banner {
+    left: var(--sp-5);
+    right: auto;
+    bottom: var(--sp-5);
+    width: 24rem;
+  }
+}
