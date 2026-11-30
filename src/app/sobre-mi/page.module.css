@@ -1,0 +1,219 @@
+.header {
+  padding-block: var(--sp-7) var(--sp-8);
+}
+
+.headerInner {
+  display: grid;
+  gap: var(--sp-7);
+  align-items: end;
+}
+
+.title {
+  max-width: 16ch;
+  margin-top: var(--sp-5);
+  font-size: var(--fs-3xl);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 46ch;
+  margin-top: var(--sp-5);
+  font-size: var(--fs-md);
+  color: var(--c-ink-soft);
+}
+
+/* Retrato en arco, como en la portada */
+.portrait {
+  position: relative;
+  width: min(100%, 26rem);
+  aspect-ratio: 3 / 4;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: 999px 999px var(--radius-md) var(--radius-md);
+  background: var(--c-line);
+}
+
+.portraitImage {
+  object-fit: cover;
+}
+
+.section {
+  padding-block: var(--sp-9);
+  border-top: 1px solid var(--c-line);
+}
+
+.sectionTitle {
+  max-width: 18ch;
+  font-size: var(--fs-2xl);
+}
+
+.story {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.storyText {
+  display: grid;
+  gap: var(--sp-5);
+  max-width: 62ch;
+  font-size: var(--fs-md);
+  line-height: 1.7;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--c-line);
+}
+
+.photoImage {
+  object-fit: cover;
+}
+
+/* ---------- Cifras ---------- */
+
+.factsSection {
+  padding-block: var(--sp-8);
+  background: var(--c-ink);
+  color: #fff;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-6);
+}
+
+.fact {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--sp-2);
+}
+
+.fact dd {
+  margin: 0;
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-2xl);
+  line-height: 1;
+  color: var(--c-accent);
+}
+
+.fact dt {
+  max-width: 18ch;
+  font-size: var(--fs-sm);
+  color: rgb(255 255 255 / 0.78);
+}
+
+/* ---------- Principios ---------- */
+
+.principles {
+  display: grid;
+  gap: var(--sp-6);
+  margin-top: var(--sp-7);
+}
+
+.principle {
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-line);
+}
+
+.principle p {
+  margin-top: var(--sp-2);
+  color: var(--c-ink-soft);
+}
+
+.principleTitle {
+  font-size: var(--fs-lg);
+}
+
+/* ---------- Coordinador ---------- */
+
+.role {
+  background: var(--c-surface);
+}
+
+.roleInner {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.roleQuote {
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-xl);
+  color: var(--c-brand);
+}
+
+.roleText {
+  max-width: 56ch;
+  margin-top: var(--sp-4);
+  font-size: var(--fs-md);
+  color: var(--c-ink-soft);
+}
+
+/* ---------- Llamada final ---------- */
+
+.cta {
+  padding-block: var(--sp-8);
+  background: var(--c-brand);
+  color: #fff;
+}
+
+.ctaInner {
+  display: grid;
+  gap: var(--sp-5);
+  align-items: center;
+}
+
+.ctaTitle {
+  font-size: var(--fs-2xl);
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+@media (min-width: 40rem) {
+  .principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .headerInner {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .portrait {
+    justify-self: end;
+  }
+
+  .story,
+  .roleInner {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--sp-9);
+  }
+
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .principles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ctaInner {
+    grid-template-columns: 1fr auto;
+  }
+}
