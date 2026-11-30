@@ -1,8 +1,7 @@
 .footer {
-  margin-top: var(--sp-9);
   padding-top: var(--sp-8);
-  background: var(--c-pizarra);
-  color: rgb(248 249 246 / 0.82);
+  background: var(--c-ink);
+  color: rgb(250 251 252 / 0.82);
 }
 
 .footer a {
@@ -11,7 +10,7 @@
 }
 
 .footer a:hover {
-  color: var(--c-ocre);
+  color: var(--c-accent);
 }
 
 /* ---------- Parte superior ---------- */
@@ -28,7 +27,7 @@
   font-size: var(--fs-2xl);
   line-height: 1.05;
   letter-spacing: -0.015em;
-  color: var(--c-papel);
+  color: var(--c-surface);
   text-wrap: balance;
 }
 
@@ -44,14 +43,14 @@
   margin-top: var(--sp-6);
   padding: 0.85rem 1.5rem;
   border-radius: var(--radius-pill);
-  background: var(--c-ocre);
-  color: var(--c-pizarra);
+  background: var(--c-accent);
+  color: var(--c-ink);
   font-weight: 600;
 }
 
 .footer .cta:hover {
-  background: var(--c-papel);
-  color: var(--c-pizarra);
+  background: var(--c-surface);
+  color: var(--c-ink);
 }
 
 .ctaIcon {
@@ -70,7 +69,7 @@
   font-size: var(--fs-sm);
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--c-ocre);
+  color: var(--c-accent);
 }
 
 .links {
@@ -89,7 +88,7 @@
 .dates {
   flex-basis: 100%;
   font-size: var(--fs-sm);
-  color: rgb(248 249 246 / 0.55);
+  color: rgb(250 251 252 / 0.55);
   font-variant-numeric: tabular-nums;
 }
 
@@ -118,12 +117,12 @@
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid rgb(248 249 246 / 0.2);
+  border: 1px solid rgb(250 251 252 / 0.2);
   border-radius: 50%;
 }
 
 .social a:hover {
-  border-color: var(--c-ocre);
+  border-color: var(--c-accent);
 }
 
 .social svg {
@@ -139,12 +138,12 @@
   align-items: center;
   gap: var(--sp-4) var(--sp-6);
   padding-block: var(--sp-6);
-  border-top: 1px solid rgb(248 249 246 / 0.14);
+  border-top: 1px solid rgb(250 251 252 / 0.14);
   font-size: var(--fs-sm);
 }
 
 .copy {
-  color: rgb(248 249 246 / 0.55);
+  color: rgb(250 251 252 / 0.55);
 }
 
 .legal {
@@ -154,11 +153,11 @@
 }
 
 .credit {
-  color: rgb(248 249 246 / 0.55);
+  color: rgb(250 251 252 / 0.55);
 }
 
 .credit a {
-  color: rgb(248 249 246 / 0.82);
+  color: rgb(250 251 252 / 0.82);
   text-decoration: underline;
 }
 

@@ -13,7 +13,7 @@
   color: #fff;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 10px 24px -10px rgb(27 39 37 / 0.5);
+  box-shadow: 0 10px 24px -10px rgb(19 35 58 / 0.5);
   transition:
     transform var(--dur) var(--ease),
     background-color var(--dur) var(--ease);

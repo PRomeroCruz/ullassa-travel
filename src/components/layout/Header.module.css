@@ -3,24 +3,26 @@
   top: 0;
   z-index: 50;
   height: var(--header-h);
+  color: var(--c-ink);
   background: transparent;
   border-bottom: 1px solid transparent;
   transition:
     background-color var(--dur) var(--ease),
-    border-color var(--dur) var(--ease);
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
 }
 
 .solid {
-  background: rgb(236 238 233 / 0.92);
-  border-bottom-color: var(--c-linea);
+  background: rgb(238 240 243 / 0.92);
+  border-bottom-color: var(--c-line);
   backdrop-filter: saturate(1.4) blur(10px);
 }
 
 /* Con el menú móvil abierto: fondo opaco y SIN backdrop-filter,
    porque este crearía un nuevo contexto y el menú "fixed" no ocuparía la pantalla. */
 .header.menuOpen {
-  background: var(--c-niebla);
-  border-bottom-color: var(--c-linea);
+  background: var(--c-bg);
+  border-bottom-color: var(--c-line);
   backdrop-filter: none;
 }
 
@@ -35,6 +37,24 @@
   display: inline-flex;
   text-decoration: none;
   border-radius: var(--radius-sm);
+}
+
+/* Sobre la foto de la portada: texto y logo en blanco */
+.overHero {
+  color: #fff;
+}
+
+.overHero .active {
+  color: inherit;
+}
+
+.overHero .cta {
+  background: var(--c-surface);
+  color: var(--c-ink);
+}
+
+.overHero .cta:hover {
+  background: #fff;
 }
 
 /* ---------- Botón hamburguesa (móvil) ---------- */
@@ -85,12 +105,12 @@
 }
 
 .toggleOpen .toggleLines::before {
-  background: var(--c-pizarra);
+  background: var(--c-ink);
   transform: rotate(45deg);
 }
 
 .toggleOpen .toggleLines::after {
-  background: var(--c-pizarra);
+  background: var(--c-ink);
   transform: rotate(-45deg);
 }
 
@@ -104,7 +124,7 @@
   gap: var(--sp-6);
   padding: var(--sp-5) var(--gutter) var(--sp-7);
   overflow-y: auto;
-  background: var(--c-niebla);
+  background: var(--c-bg);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-0.5rem);
@@ -129,7 +149,7 @@
 }
 
 .list > li {
-  border-bottom: 1px solid var(--c-linea);
+  border-bottom: 1px solid var(--c-line);
 }
 
 .link {
@@ -146,7 +166,7 @@
 }
 
 .active {
-  color: var(--c-laguna);
+  color: var(--c-brand);
 }
 
 .chevron {
@@ -177,7 +197,7 @@
 .submenuTitle {
   margin-bottom: var(--sp-2);
   font-size: var(--fs-sm);
-  color: var(--c-musgo);
+  color: var(--c-ink-soft);
 }
 
 .trips {
@@ -201,13 +221,13 @@
 
 .tripDates {
   font-size: var(--fs-sm);
-  color: var(--c-musgo);
+  color: var(--c-ink-soft);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .trip:hover .tripName {
-  color: var(--c-laguna);
+  color: var(--c-brand);
 }
 
 .allTrips {
@@ -215,7 +235,7 @@
   margin-top: var(--sp-3);
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: var(--c-laguna);
+  color: var(--c-brand);
 }
 
 .cta {
@@ -224,15 +244,15 @@
   justify-content: center;
   padding: 0.85rem 1.5rem;
   border-radius: var(--radius-pill);
-  background: var(--c-laguna);
-  color: var(--c-papel);
+  background: var(--c-brand);
+  color: var(--c-surface);
   font-weight: 600;
   text-decoration: none;
   transition: background-color var(--dur) var(--ease);
 }
 
 .cta:hover {
-  background: var(--c-laguna-oscura);
+  background: var(--c-brand-dark);
 }
 
 /* ---------- Escritorio ---------- */
@@ -292,8 +312,9 @@
     display: block;
     width: 22rem;
     padding: var(--sp-5);
-    background: var(--c-papel);
-    border: 1px solid var(--c-linea);
+    color: var(--c-ink);
+    background: var(--c-surface);
+    border: 1px solid var(--c-line);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-menu);
     opacity: 0;
@@ -323,7 +344,7 @@
   }
 
   .trips li + li {
-    border-top: 1px solid var(--c-linea);
+    border-top: 1px solid var(--c-line);
   }
 
   .trip {

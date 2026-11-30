@@ -11,7 +11,7 @@
   margin-bottom: var(--sp-4);
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: var(--c-laguna);
+  color: var(--c-brand);
   font-variant-numeric: tabular-nums;
 }
 
@@ -23,7 +23,7 @@
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: var(--c-ocre);
+  background: var(--c-accent);
   transform: translateY(-50%);
 }
 
@@ -32,7 +32,7 @@
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: var(--radius-md);
-  background: var(--c-musgo);
+  background: var(--c-ink-soft);
 }
 
 .image {
@@ -54,7 +54,7 @@
   font-family: var(--ff-display), Georgia, serif;
   font-size: var(--fs-xl);
   line-height: 1;
-  color: rgb(248 249 246 / 0.35);
+  color: rgb(250 251 252 / 0.35);
 }
 
 .name {
@@ -79,21 +79,21 @@
 }
 
 .link:focus-visible::after {
-  outline: 3px solid var(--c-ocre);
+  outline: 3px solid var(--c-accent);
   outline-offset: 4px;
 }
 
 .card:hover .link {
-  color: var(--c-laguna);
+  color: var(--c-brand);
 }
 
 .subtitle {
   margin-top: var(--sp-1);
-  color: var(--c-musgo);
+  color: var(--c-ink-soft);
 }
 
 .meta {
   margin-top: var(--sp-2);
   font-size: var(--fs-sm);
-  color: var(--c-musgo);
+  color: var(--c-ink-soft);
 }

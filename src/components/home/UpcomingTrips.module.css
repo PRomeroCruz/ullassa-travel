@@ -1,6 +1,6 @@
 .section {
   padding-block: var(--sp-8);
-  border-top: 1px solid var(--c-linea);
+  border-top: 1px solid var(--c-line);
 }
 
 .head {
@@ -15,13 +15,13 @@
 
 .intro {
   max-width: 46ch;
-  color: var(--c-musgo);
+  color: var(--c-ink-soft);
 }
 
 .all {
   justify-self: start;
   font-weight: 600;
-  color: var(--c-laguna);
+  color: var(--c-brand);
 }
 
 /* ---------- Línea de tiempo ---------- */
@@ -48,7 +48,7 @@
   left: var(--gutter);
   right: 0;
   height: 1px;
-  background: var(--c-linea);
+  background: var(--c-line);
 }
 
 .item {
