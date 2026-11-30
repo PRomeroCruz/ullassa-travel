@@ -1,0 +1,22 @@
+import type { MetadataRoute } from "next";
+import { site } from "@/data/site";
+import { trips } from "@/data/trips";
+
+/**
+ * Mapa del sitio para Google: se publica en /sitemap.xml.
+ * Añade aquí cada página nueva cuando la construyas.
+ */
+export default function sitemap(): MetadataRoute.Sitemap {
+  const pages: MetadataRoute.Sitemap = [
+    { url: site.url, changeFrequency: "weekly", priority: 1 },
+    { url: `${site.url}/viajes-de-autor`, changeFrequency: "weekly", priority: 0.9 },
+  ];
+
+  const tripPages: MetadataRoute.Sitemap = trips.map((trip) => ({
+    url: `${site.url}/viajes-de-autor/${trip.slug}`,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  return [...pages, ...tripPages];
+}
