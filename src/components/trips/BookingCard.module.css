@@ -1,0 +1,167 @@
+.card {
+  padding: var(--sp-6);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-menu);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-brand);
+}
+
+.status::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--c-accent);
+}
+
+.statusFull {
+  color: var(--c-ink-soft);
+}
+
+.statusFull::before {
+  background: var(--c-ink-soft);
+}
+
+.price {
+  margin-top: var(--sp-4);
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-2xl);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.priceNote {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+.details {
+  display: grid;
+  gap: var(--sp-3);
+  margin-block: var(--sp-5);
+  padding-block: var(--sp-5);
+  border-block: 1px solid var(--c-line);
+}
+
+.details div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  font-size: var(--fs-sm);
+}
+
+.details dt {
+  color: var(--c-ink-soft);
+}
+
+.details dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.actions {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 3rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.primary {
+  background: var(--c-brand);
+  color: var(--c-surface);
+}
+
+.primary:hover {
+  background: var(--c-brand-dark);
+}
+
+.secondary {
+  border: 1.5px solid var(--c-line);
+  color: var(--c-ink);
+}
+
+.secondary:hover {
+  border-color: var(--c-whatsapp);
+  color: var(--c-whatsapp);
+}
+
+.icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.footnote {
+  margin-top: var(--sp-5);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+/* ---------- Barra inferior (solo móvil) ---------- */
+
+.bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--gutter);
+  padding-bottom: max(var(--sp-3), env(safe-area-inset-bottom));
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-line);
+  box-shadow: 0 -10px 30px -20px rgb(19 35 58 / 0.5);
+}
+
+.barPrice {
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-lg);
+  line-height: 1.1;
+}
+
+.barDates {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+.bar .primary {
+  min-height: 2.75rem;
+}
+
+@media (min-width: 64rem) {
+  .bar {
+    display: none;
+  }
+}
+
+/* Reserva espacio abajo para que la barra fija no tape el pie de página */
+@media (max-width: 63.99rem) {
+  :global(body):has(.bar) {
+    padding-bottom: 5rem;
+  }
+}
