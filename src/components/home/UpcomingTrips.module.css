@@ -1,0 +1,93 @@
+.section {
+  padding-block: var(--sp-8);
+  border-top: 1px solid var(--c-linea);
+}
+
+.head {
+  display: grid;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-7);
+}
+
+.title {
+  font-size: var(--fs-2xl);
+}
+
+.intro {
+  max-width: 46ch;
+  color: var(--c-musgo);
+}
+
+.all {
+  justify-self: start;
+  font-weight: 600;
+  color: var(--c-laguna);
+}
+
+/* ---------- Línea de tiempo ---------- */
+
+.timeline {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(78%, 20rem);
+  gap: var(--sp-5);
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 0 var(--gutter) var(--sp-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  list-style: none;
+}
+
+/* Línea horizontal que une los puntos de cada salida */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.72rem;
+  left: var(--gutter);
+  right: 0;
+  height: 1px;
+  background: var(--c-linea);
+}
+
+.item {
+  position: relative;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 48rem) {
+  .head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .intro {
+    grid-column: 1;
+  }
+
+  .all {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+  }
+}
+
+@media (min-width: 64rem) {
+  .section {
+    padding-block: var(--sp-9);
+  }
+
+  .timeline {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-columns: auto;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .timeline::before {
+    left: 0;
+  }
+}
