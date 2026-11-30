@@ -1,0 +1,99 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Fecha sobre la línea de tiempo: el punto marca la salida */
+.when {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-laguna);
+  font-variant-numeric: tabular-nums;
+}
+
+.when::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--c-ocre);
+  transform: translateY(-50%);
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--c-musgo);
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 600ms var(--ease);
+}
+
+.card:hover .image {
+  transform: scale(1.04);
+}
+
+/* Hueco provisional hasta tener la foto del viaje */
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end start;
+  padding: var(--sp-5);
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-xl);
+  line-height: 1;
+  color: rgb(248 249 246 / 0.35);
+}
+
+.name {
+  margin-top: var(--sp-4);
+  font-size: var(--fs-lg);
+}
+
+.link {
+  text-decoration: none;
+}
+
+/* Toda la tarjeta es clicable, pero el enlace real es el título (mejor para lectores de pantalla) */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 3px solid var(--c-ocre);
+  outline-offset: 4px;
+}
+
+.card:hover .link {
+  color: var(--c-laguna);
+}
+
+.subtitle {
+  margin-top: var(--sp-1);
+  color: var(--c-musgo);
+}
+
+.meta {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--c-musgo);
+}
