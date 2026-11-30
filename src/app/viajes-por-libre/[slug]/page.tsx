@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import SocialIcon from "@/components/icons/SocialIcon";
 import PackageCard from "@/components/packages/PackageCard";
 import PriceExplorer from "@/components/packages/PriceExplorer";
+import Gallery from "@/components/trips/Gallery";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { getPackage, lowestPrice, packages } from "@/data/packages";
 import { site } from "@/data/site";
@@ -28,6 +30,7 @@ export async function generateMetadata({ params }: PackagePageProps): Promise<Me
     title: `${pkg.destination} por libre desde ${formatPrice(lowestPrice(pkg))}`,
     description: pkg.intro,
     alternates: { canonical: `/viajes-por-libre/${pkg.slug}` },
+    ...(pkg.image ? { openGraph: { images: [pkg.image] } } : {}),
   };
 }
 
@@ -37,6 +40,13 @@ export default async function PackagePage({ params }: PackagePageProps) {
   if (!pkg) notFound();
 
   const otherPackages = packages.filter((item) => item.slug !== pkg.slug);
+  const credits = [
+    ...new Set(
+      [pkg.imageCredit, ...(pkg.gallery ?? []).map((image) => image.credit)].filter(
+        (name): name is string => Boolean(name),
+      ),
+    ),
+  ];
   const subject = `Consulta: ${pkg.destination} por libre`;
   const mailto = `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
     `Hola, Eva:\n\nMe interesa el viaje por libre a ${pkg.destination}.\n\nFechas aproximadas:\nAeropuerto de salida:\nNúmero de personas:\nHotel que me interesa:\n\nGracias.`,
@@ -44,7 +54,22 @@ export default async function PackagePage({ params }: PackagePageProps) {
 
   return (
     <>
-      <section className={styles.hero}>
+      <section className={`${styles.hero} ${pkg.image ? styles.heroWithImage : ""}`}>
+        {pkg.image && (
+          <>
+            <Image
+              src={pkg.image}
+              alt=""
+              fill
+              sizes="100vw"
+              loading="eager"
+              fetchPriority="high"
+              className={styles.heroImage}
+              style={{ objectPosition: pkg.imagePosition }}
+            />
+            <div className={styles.heroOverlay} />
+          </>
+        )}
         <div className={`container ${styles.heroContent}`}>
           <Breadcrumbs
             light
@@ -92,6 +117,15 @@ export default async function PackagePage({ params }: PackagePageProps) {
             <p className={styles.intro}>{pkg.intro}</p>
           </section>
 
+          {pkg.gallery && pkg.gallery.length > 0 && (
+            <section className={styles.block} aria-labelledby="galeria-titulo">
+              <h2 id="galeria-titulo" className={styles.blockTitle}>
+                Galería
+              </h2>
+              <Gallery images={pkg.gallery} title={pkg.destination} />
+            </section>
+          )}
+
           <section className={styles.block} aria-labelledby="precios-titulo">
             <h2 id="precios-titulo" className={styles.blockTitle}>
               Hoteles y precios
@@ -113,6 +147,10 @@ export default async function PackagePage({ params }: PackagePageProps) {
             </ul>
             <p className={styles.small}>Precios sujetos a cambios y disponibilidad.</p>
           </section>
+
+          {credits.length > 0 && (
+            <p className={styles.small}>Fotografías de {credits.join(", ")} en Unsplash.</p>
+          )}
         </div>
 
         <aside className={styles.aside} aria-label="Consultar precio">

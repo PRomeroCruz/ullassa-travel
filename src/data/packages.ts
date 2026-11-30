@@ -1,3 +1,5 @@
+import type { GalleryImage } from "@/data/trips";
+
 /**
  * Viajes por libre: vuelo + hotel + traslados, sin grupo ni fechas cerradas.
  * Precios por persona en euros, sacados de los carteles de Ullassa (enero–junio 2027).
@@ -27,6 +29,9 @@ export type TravelPackage = {
   hotels: PackageHotel[];
   /** Foto, dentro de /public. Si falta, la tarjeta usa el fondo de marca. */
   image?: string;
+  imagePosition?: string;
+  imageCredit?: string;
+  gallery?: GalleryImage[];
 };
 
 export const BOARD_LABEL: Record<PackageHotel["board"], string> = {
@@ -68,6 +73,13 @@ export const packages: TravelPackage[] = [
   {
     slug: "madeira",
     destination: "Madeira",
+    image: "/images/por-libre/madeira-valle.webp",
+    imageCredit: "Graphic Node",
+    gallery: [
+      { src: "/images/por-libre/madeira/pueblo-flores.webp", alt: "Pueblo de Madeira entre montañas verdes y flores", width: 1067, height: 1600, credit: "Barbora Dostálová" },
+      { src: "/images/por-libre/madeira/buganvillas.webp", alt: "Casas blancas de Madeira con buganvillas en primer plano", width: 1067, height: 1600, credit: "Barbora Dostálová" },
+      { src: "/images/por-libre/madeira/funchal.webp", alt: "Funchal vista desde el mar", width: 1066, height: 1600, credit: "Rumman Amin" },
+    ],
     subtitle: "Portugal",
     season: "Enero–junio 2027",
     days: 8,
@@ -96,6 +108,14 @@ export const packages: TravelPackage[] = [
   {
     slug: "cabo-verde",
     destination: "Cabo Verde",
+    image: "/images/por-libre/cabo-verde-barcas.webp",
+    imageCredit: "Florian K",
+    gallery: [
+      { src: "/images/por-libre/cabo-verde/paseo-palmeras.webp", alt: "Paseo con palmeras y puestos de colores junto a la playa", width: 1600, height: 1064, credit: "Florian K" },
+      { src: "/images/por-libre/cabo-verde/costa.webp", alt: "Costa escarpada de Cabo Verde frente al Atlántico", width: 1600, height: 1067, credit: "Dominique Josse" },
+      { src: "/images/por-libre/cabo-verde/calle.webp", alt: "Calle con casas de colores, palmeras y un taxi", width: 1200, height: 1600, credit: "Martin Widenka" },
+      { src: "/images/por-libre/cabo-verde/playa-palmera.webp", alt: "Playa de arena blanca con palmeras y mar turquesa", width: 1200, height: 1600, credit: "Victor Svistunov" },
+    ],
     subtitle: "Playas del Atlántico",
     season: "Enero–junio 2027",
     days: 8,

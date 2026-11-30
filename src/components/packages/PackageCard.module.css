@@ -18,6 +18,36 @@
   transform: translateY(-3px);
 }
 
+/* Con foto: la imagen va de fondo y un degradado azul mantiene el texto legible */
+.withImage {
+  isolation: isolate;
+  min-height: 22rem;
+  background: var(--c-ink);
+}
+
+.withImage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgb(19 35 58 / 0.7) 0%,
+    rgb(19 35 58 / 0.3) 45%,
+    rgb(19 35 58 / 0.9) 100%
+  );
+}
+
+.image {
+  z-index: -2;
+  object-fit: cover;
+  transition: transform 600ms var(--ease);
+}
+
+.card:hover .image {
+  transform: scale(1.04);
+}
+
 .season {
   font-size: var(--fs-sm);
   color: rgb(255 255 255 / 0.7);

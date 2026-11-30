@@ -240,3 +240,42 @@
     align-self: start;
   }
 }
+
+/* Con foto: imagen a pantalla completa como en las fichas de viaje */
+.heroWithImage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: max(30rem, 70svh);
+  overflow: hidden;
+  background: var(--c-ink);
+}
+
+.heroImage {
+  z-index: -2;
+  object-fit: cover;
+  animation: settle 9s var(--ease) both;
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgb(19 35 58 / 0.55) 0%, rgb(19 35 58 / 0) 30%),
+    linear-gradient(0deg, rgb(19 35 58 / 0.92) 0%, rgb(19 35 58 / 0.55) 50%, rgb(19 35 58 / 0.1) 85%);
+}
+
+.heroWithImage .heroContent {
+  width: 100%;
+}

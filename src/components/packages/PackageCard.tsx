@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { lowestPrice, type TravelPackage } from "@/data/packages";
 import { formatPrice } from "@/lib/format";
@@ -13,7 +14,17 @@ export default function PackageCard({ pkg, headingLevel = "h3" }: PackageCardPro
   const Heading = headingLevel;
 
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} ${pkg.image ? styles.withImage : ""}`}>
+      {pkg.image && (
+        <Image
+          src={pkg.image}
+          alt=""
+          fill
+          sizes="(min-width: 48rem) 33vw, 90vw"
+          className={styles.image}
+          style={{ objectPosition: pkg.imagePosition }}
+        />
+      )}
       <p className={styles.season}>{pkg.season}</p>
       <Heading className={styles.name}>
         <Link href={`/viajes-por-libre/${pkg.slug}`} className={styles.link}>
