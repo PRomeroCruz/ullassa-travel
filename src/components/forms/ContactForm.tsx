@@ -245,7 +245,7 @@ export default function ContactForm({ kind }: ContactFormProps) {
       {status === "error" && (
         <div className={styles.serverError} role="alert">
           <p>
-            {serverError}. Puedes escribirnos directamente a{" "}
+            {serverError.replace(/\.$/, "")}. Puedes escribirnos directamente a{" "}
             <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> o{" "}
             <a href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer">
               por WhatsApp

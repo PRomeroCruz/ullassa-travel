@@ -13,6 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/viajes-a-medida`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${site.url}/sobre-mi`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${site.url}/contacto`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${site.url}/aviso-legal`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${site.url}/politica-de-privacidad`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${site.url}/politica-de-cookies`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${site.url}/condiciones-generales`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   const tripPages: MetadataRoute.Sitemap = trips.map((trip) => ({
