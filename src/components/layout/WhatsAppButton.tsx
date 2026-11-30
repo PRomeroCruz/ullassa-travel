@@ -9,8 +9,8 @@ import styles from "./WhatsAppButton.module.css";
 export default function WhatsAppButton() {
   const pathname = usePathname();
 
-  // En las fichas de viaje ya están la tarjeta de reserva y la barra inferior con WhatsApp
-  const isTripPage = /^\/viajes-de-autor\/[^/]+$/.test(pathname);
+  // En las fichas de viaje ya hay una tarjeta con WhatsApp (y barra inferior en móvil)
+  const isTripPage = /^\/viajes-(de-autor|por-libre)\/[^/]+$/.test(pathname);
   if (isTripPage) return null;
 
   return (

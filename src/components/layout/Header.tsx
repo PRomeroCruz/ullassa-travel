@@ -78,7 +78,7 @@ export default function Header() {
   const hasPhotoHero =
     pathname === "/" ||
     pathname === "/viajes-a-medida" ||
-    /^\/viajes-de-autor\/[^/]+$/.test(pathname);
+    /^\/viajes-(de-autor|por-libre)\/[^/]+$/.test(pathname);
   const overHero = hasPhotoHero && !scrolled && !menuOpen;
   const headerClass = [
     styles.header,
