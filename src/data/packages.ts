@@ -43,6 +43,13 @@ export const packages: TravelPackage[] = [
   {
     slug: "azores",
     destination: "Azores",
+    image: "/images/por-libre/azores-sete-cidades.webp",
+    imageCredit: "Martin Munk",
+    gallery: [
+      { src: "/images/por-libre/azores/islote-vila-franca.webp", alt: "Islote de Vila Franca do Campo, un cráter volcánico en el mar", width: 1600, height: 1200, credit: "Fernando Strabuli" },
+      { src: "/images/por-libre/azores/faro-arnel.webp", alt: "Faro de Arnel sobre los acantilados verdes de Nordeste", width: 1600, height: 1066, credit: "Damir Babacic" },
+      { src: "/images/por-libre/azores/costa-volcanica.webp", alt: "Costa volcánica de Azores con prados verdes junto al mar", width: 1600, height: 1066, credit: "Damir Babacic" },
+    ],
     subtitle: "São Miguel, Portugal",
     season: "Enero–junio 2027",
     days: 8,
