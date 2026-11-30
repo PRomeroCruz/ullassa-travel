@@ -1,0 +1,36 @@
+.band {
+  padding-block: var(--sp-9);
+  background: var(--c-surface);
+  border-block: 1px solid var(--c-line);
+}
+
+.figure {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-5);
+  max-width: 52rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.sun {
+  width: 2.75rem;
+  height: 2.75rem;
+  fill: none;
+  stroke: var(--c-accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.quote p {
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-2xl);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.caption {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}

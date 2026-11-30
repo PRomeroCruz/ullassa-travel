@@ -1,0 +1,93 @@
+.section {
+  padding-block: var(--sp-9);
+}
+
+.inner {
+  display: grid;
+  gap: var(--sp-8);
+  align-items: center;
+}
+
+.media {
+  width: min(100%, 28rem);
+  justify-self: center;
+}
+
+/* Arco: el mismo gesto del sol que asoma en el logo */
+.arch {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 999px 999px var(--radius-md) var(--radius-md);
+  background: var(--c-line);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.caption {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+  text-align: center;
+}
+
+.title {
+  max-width: 18ch;
+  font-size: var(--fs-2xl);
+}
+
+.lead {
+  max-width: 56ch;
+  margin-top: var(--sp-5);
+  font-size: var(--fs-md);
+  color: var(--c-ink-soft);
+}
+
+.principles {
+  display: grid;
+  gap: var(--sp-5) var(--sp-6);
+  margin-top: var(--sp-7);
+}
+
+.principle {
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-line);
+}
+
+.principle p {
+  margin-top: var(--sp-2);
+  color: var(--c-ink-soft);
+}
+
+.principleTitle {
+  font-size: var(--fs-lg);
+}
+
+.link {
+  display: inline-block;
+  margin-top: var(--sp-7);
+  font-weight: 600;
+  color: var(--c-brand);
+}
+
+@media (min-width: 40rem) {
+  .principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .inner {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--sp-9);
+  }
+
+  .media {
+    justify-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + var(--sp-6));
+    align-self: start;
+  }
+}
