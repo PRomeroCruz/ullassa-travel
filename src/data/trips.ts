@@ -23,6 +23,19 @@ export type GalleryImage = {
 export type TripExtra = {
   title: string;
   price: number;
+  /** Aclaración, p. ej. condiciones de una excursión opcional. */
+  note?: string;
+};
+
+export type TripHotel = {
+  city: string;
+  name: string;
+};
+
+export type TripFlight = {
+  date: string;
+  code: string;
+  route: string;
 };
 
 export type Trip = {
@@ -32,8 +45,13 @@ export type Trip = {
   title: string;
   /** Línea corta bajo el destino en las tarjetas. */
   subtitle: string;
-  /** Foto principal, dentro de /public. */
-  image: string;
+  /** Tipo de viaje. Por defecto, "Viaje de autor". */
+  category?: "Viaje de autor" | "Circuito en grupo";
+  /**
+   * Foto principal, dentro de /public. Si falta, se muestra un fondo de color
+   * con el nombre del destino y el viaje no sale en el pase de fotos de la portada.
+   */
+  image?: string;
   /**
    * Qué parte de la foto se prioriza al recortarla (CSS object-position).
    * Ej: "center 30%" para enseñar más la parte de arriba.
@@ -49,8 +67,12 @@ export type Trip = {
   nights: number;
   /** Precio por persona en euros, impuestos incluidos. */
   price: number;
-  groupMin: number;
-  groupMax: number;
+  /** Suplemento por habitación individual, si lo hay. */
+  singleSupplement?: number;
+  /** Ciudad de salida, si el viaje incluye vuelos desde España. */
+  departureCity?: string;
+  groupMin?: number;
+  groupMax?: number;
   status: "abierto" | "últimas plazas" | "completo";
   coordination: string;
   intro: string;
@@ -63,6 +85,10 @@ export type Trip = {
   /** Nivel físico. Si se omite, no se muestra la sección. */
   level?: string[];
   extras?: TripExtra[];
+  hotels?: TripHotel[];
+  flights?: TripFlight[];
+  /** Notas en letra pequeña al final de la ficha. */
+  notes?: string[];
 };
 
 /** Ordenados por fecha de salida. */
@@ -233,6 +259,86 @@ export const trips: Trip[] = [
       "Almuerzos y cenas",
       "Visado de Indonesia (unos 35 USD, se paga en el aeropuerto)",
       "Gastos personales, actividades opcionales y propinas",
+    ],
+  },
+  {
+    slug: "china-de-leyenda",
+    destination: "China",
+    title: "China de leyenda",
+    subtitle: "Las montañas de Avatar y los pueblos del Fénix",
+    category: "Circuito en grupo",
+    startDate: "2027-06-15",
+    endDate: "2027-06-28",
+    days: 14,
+    nights: 12,
+    price: 3160,
+    singleSupplement: 482,
+    departureCity: "Madrid",
+    status: "abierto",
+    coordination: "Guía acompañante desde Madrid y asistente local de habla hispana.",
+    intro:
+      "Un circuito de 14 días por la China más espectacular: la Pekín imperial, los guerreros de Xi'an, las montañas que inspiraron Avatar en Zhangjiajie y los pueblos antiguos de Furong y Fenghuang, para terminar en Shanghái. Con vuelos desde Madrid y guía desde el origen.",
+    highlights: [
+      "Cena casera en un hutong de Pekín, preparando jiaozi con una familia local",
+      "Gran Muralla en Juyongguan, Ciudad Prohibida y Palacio de Verano",
+      "Ejército de Terracota en Xi'an",
+      "Las montañas de Avatar en Zhangjiajie y la Puerta del Cielo de Tianmen",
+      "Los pueblos antiguos de Furong y Fenghuang",
+      "Shanghái: Jardín de Yu, Nanjing Road y el río Huangpu",
+    ],
+    itinerary: [
+      { days: "Día 1", title: "Madrid → Pekín", description: "Salida de Madrid en vuelo regular de Cathay Pacific, con escala en Hong Kong. Noche a bordo." },
+      { days: "Día 2", title: "Llegada a Pekín", description: "Recepción y traslado al hotel. Visita a un hutong con una familia local, preparación de jiaozi y cena casera. Panorámica exterior del Estadio Nacional, conocido como Nido de Pájaro." },
+      { days: "Día 3", title: "Pekín imperial", description: "Plaza de Tian'anmen, Ciudad Prohibida y Templo de los Lamas Yonghe. Almuerzo en restaurante local, ceremonia del té y paseo por Wangfujing." },
+      { days: "Día 4", title: "Gran Muralla y Palacio de Verano", description: "Visita a la Gran Muralla en el tramo de Juyongguan y a una fábrica de perlas. Almuerzo local. Palacio de Verano, jardines imperiales y lago Kunming." },
+      { days: "Día 5", title: "Pekín → Xi'an", description: "Iniciación al tai chi y visita al Templo del Cielo. Almuerzo tipo pícnic a bordo del tren bala a Xi'an. Traslado al hotel." },
+      { days: "Día 6", title: "Xi'an y la Terracota", description: "Visita al Ejército de Terracota y almuerzo local. Iniciación a la caligrafía china, exterior de la Gran Pagoda del Ganso Salvaje y panorámica de la muralla y las torres del Tambor y de la Campana. Paseo por el Barrio Musulmán." },
+      { days: "Día 7", title: "Xi'an → Zhangjiajie", description: "Traslado al aeropuerto y vuelo a Zhangjiajie. Recepción y traslado al hotel. Almuerzo o cena en restaurante local, según el horario del vuelo." },
+      { days: "Día 8", title: "Parque Nacional de Zhangjiajie", description: "Ascensor panorámico Bailong y miradores de Yuanjiajie. Almuerzo local y visita a la montaña Tianzi, entre los pilares de roca de Zhangjiajie." },
+      { days: "Día 9", title: "Gran Cañón y lago Baofeng", description: "Senderos del Gran Cañón de Zhangjiajie y posibilidad de cruzar el puente colgante de cristal. Almuerzo local. Visita al lago Baofeng y regreso al hotel." },
+      { days: "Día 10", title: "Tianmen → Furong", description: "Teleférico, senderos de montaña, posibilidad de recorrer tramos de cristal y visita a la Puerta del Cielo, con la carretera de las 99 curvas. Almuerzo local. En Furong, calle histórica junto a la cascada, Palacio Tuwang y vistas desde el Palacio Xing." },
+      { days: "Día 11", title: "Furong → Fenghuang", description: "Paseo en barco por el río Tuojiang, entre casas sobre pilotes y murallas. Almuerzo local. Recorrido por la ciudad antigua y visita al Puente de Rocas Saltarinas si las condiciones lo permiten. Traslado al hotel." },
+      { days: "Día 12", title: "Fenghuang → Shanghái", description: "Mañana libre en Fenghuang. Almuerzo local, traslado a la estación y tren bala a Shanghái. Recepción y traslado al hotel." },
+      { days: "Día 13", title: "Shanghái", description: "Templo del Buda de Jade, Jardín de Yu, mercado y fábrica de seda. Almuerzo local. Paseo por la Ciudad Antigua y Nanjing Road. Por la noche, crucero opcional por el Huangpu." },
+      { days: "Día 14", title: "Shanghái → Madrid", description: "Desayuno para llevar y traslado al aeropuerto. Vuelo con Cathay Pacific vía Hong Kong y llegada a Madrid." },
+    ],
+    included: [
+      "Vuelos internacionales con Cathay Pacific, tasas incluidas (441 €) y 20 kg de equipaje facturado",
+      "Vuelo Xi'an–Zhangjiajie en clase turista y tren bala Pekín–Xi'an y Fenghuang–Shanghái",
+      "Guía acompañante desde origen, asistente de habla hispana y traslados y visitas en vehículo privado",
+      "Régimen según programa, con 10 almuerzos y 1 cena",
+      "Excursiones y entradas indicadas, dos botellas de agua por persona y día, y seguro de inclusión",
+    ],
+    notIncluded: [
+      "Suplemento de habitación individual (482 €)",
+      "Crucero nocturno opcional por el Huangpu",
+      "Propinas, gastos personales y servicios sin especificar",
+    ],
+    extras: [
+      {
+        title: "Crucero nocturno por el Huangpu (opcional)",
+        price: 55,
+        note: "Tarifa para 20–24 personas, mínimo 10 participantes.",
+      },
+    ],
+    hotels: [
+      { city: "Pekín", name: "Grand Skylight Hotel 4*" },
+      { city: "Xi'an", name: "Golden Flower Hotel 4*" },
+      { city: "Zhangjiajie", name: "National Scenic Sunshine Resort Hotel Zhangjiajie 5*" },
+      { city: "Furong", name: "Blossomy & Picturesque 4*" },
+      { city: "Fenghuang", name: "Chengyun Yuexi Resort 4*" },
+      { city: "Shanghái", name: "Metropark Shanghái Jichen Hotel 4*" },
+    ],
+    flights: [
+      { date: "15 jun", code: "CX372", route: "Madrid 12:25 → Hong Kong 06:55 (+1 día)" },
+      { date: "16 jun", code: "CX390", route: "Hong Kong 09:00 → Pekín 12:25" },
+      { date: "28 jun", code: "CX361", route: "Shanghái 08:35 → Hong Kong 11:25" },
+      { date: "28 jun", code: "CX297", route: "Hong Kong 13:20 → Madrid 21:55" },
+    ],
+    notes: [
+      "Hoteles previstos o similares. Horarios de vuelo locales y sujetos a cambios.",
+      "El orden de las excursiones puede cambiar sin afectar a su contenido.",
+      "Precio sujeto a disponibilidad y a variaciones de los servicios terrestres.",
     ],
   },
   {

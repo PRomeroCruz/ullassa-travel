@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: TripPageProps): Promise<Metad
     openGraph: {
       title: trip.title,
       description: trip.intro,
-      images: [trip.image],
+      ...(trip.image ? { images: [trip.image] } : {}),
     },
   };
 }
@@ -46,7 +46,7 @@ function tripJsonLd(trip: Trip) {
     "@type": "TouristTrip",
     name: trip.title,
     description: trip.intro,
-    image: `${site.url}${trip.image}`,
+    ...(trip.image ? { image: `${site.url}${trip.image}` } : {}),
     url: `${site.url}/viajes-de-autor/${trip.slug}`,
     itinerary: {
       "@type": "ItemList",
@@ -105,16 +105,18 @@ export default async function TripPage({ params }: TripPageProps) {
 
       {/* ---------- Cabecera con foto ---------- */}
       <section className={styles.hero}>
-        <Image
-          src={trip.image}
-          alt=""
-          fill
-          sizes="100vw"
-          loading="eager"
-          fetchPriority="high"
-          className={styles.heroImage}
-          style={{ objectPosition: trip.imagePosition }}
-        />
+        {trip.image && (
+          <Image
+            src={trip.image}
+            alt=""
+            fill
+            sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
+            className={styles.heroImage}
+            style={{ objectPosition: trip.imagePosition }}
+          />
+        )}
         <div className={styles.heroOverlay} />
         <div className={`container ${styles.heroContent}`}>
           <Breadcrumbs
@@ -125,7 +127,12 @@ export default async function TripPage({ params }: TripPageProps) {
               { label: trip.destination },
             ]}
           />
-          <p className={styles.heroDestination}>{trip.subtitle}</p>
+          <p className={styles.heroDestination}>
+            {trip.category && trip.category !== "Viaje de autor" && (
+              <span className={styles.heroBadge}>{trip.category}</span>
+            )}
+            {trip.subtitle}
+          </p>
           <h1 className={styles.heroTitle}>{trip.title}</h1>
         </div>
       </section>
@@ -144,10 +151,19 @@ export default async function TripPage({ params }: TripPageProps) {
             </dd>
           </div>
           <div>
-            <dt>Grupo</dt>
-            <dd>
-              De {trip.groupMin} a {trip.groupMax} personas
-            </dd>
+            {trip.groupMin && trip.groupMax ? (
+              <>
+                <dt>Grupo</dt>
+                <dd>
+                  De {trip.groupMin} a {trip.groupMax} personas
+                </dd>
+              </>
+            ) : (
+              <>
+                <dt>Salida</dt>
+                <dd>Desde {trip.departureCity ?? "consultar"}</dd>
+              </>
+            )}
           </div>
           <div>
             <dt>Precio</dt>
@@ -229,6 +245,39 @@ export default async function TripPage({ params }: TripPageProps) {
             </div>
           </section>
 
+          {trip.hotels && (
+            <section className={styles.block} aria-labelledby="hoteles-titulo">
+              <h2 id="hoteles-titulo" className={styles.blockTitle}>
+                Hoteles previstos
+              </h2>
+              <dl className={styles.table}>
+                {trip.hotels.map((hotel) => (
+                  <div key={hotel.city} className={styles.tableRow}>
+                    <dt>{hotel.city}</dt>
+                    <dd>{hotel.name}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+
+          {trip.flights && (
+            <section className={styles.block} aria-labelledby="vuelos-titulo">
+              <h2 id="vuelos-titulo" className={styles.blockTitle}>
+                Vuelos previstos
+              </h2>
+              <ul className={styles.table}>
+                {trip.flights.map((flight) => (
+                  <li key={flight.code} className={styles.flightRow}>
+                    <span className={styles.flightDate}>{flight.date}</span>
+                    <span className={styles.flightCode}>{flight.code}</span>
+                    <span>{flight.route}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {trip.level && (
             <section className={styles.block} aria-labelledby="nivel-titulo">
               <h2 id="nivel-titulo" className={styles.blockTitle}>
@@ -240,6 +289,14 @@ export default async function TripPage({ params }: TripPageProps) {
                 ))}
               </ul>
             </section>
+          )}
+
+          {trip.notes && (
+            <ul className={styles.notes}>
+              {trip.notes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
           )}
 
           <PhotoCredits trip={trip} />

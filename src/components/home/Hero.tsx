@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import ButtonLink from "@/components/ui/ButtonLink";
-import { trips } from "@/data/trips";
+import { trips, type Trip } from "@/data/trips";
 import { formatDateRange } from "@/lib/format";
 import styles from "./Hero.module.css";
 
@@ -16,7 +16,8 @@ const SLIDE_SECONDS = 7;
  * así que no hace falta ningún setInterval.
  */
 export default function Hero() {
-  const slides = trips;
+  // Solo los viajes con foto entran en el pase de fotos
+  const slides = trips.filter((trip): trip is Trip & { image: string } => Boolean(trip.image));
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -74,7 +75,11 @@ export default function Hero() {
               <strong>{slides[active]?.destination}</strong>
               {slides[active] && formatDateRange(slides[active].startDate, slides[active].endDate)}
             </p>
-            <ul className={styles.tabs} aria-label="Destinos del pase de fotos">
+            <ul
+            className={styles.tabs}
+            aria-label="Destinos del pase de fotos"
+            style={{ gridTemplateColumns: `repeat(${slides.length}, minmax(0, 1fr))` }}
+          >
               {slides.map((trip, index) => {
                 const isActive = index === active;
                 return (

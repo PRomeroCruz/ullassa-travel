@@ -45,15 +45,32 @@ export default function BookingCard({ trip }: BookingCardProps) {
             <dt>Fechas</dt>
             <dd>{formatDateRange(trip.startDate, trip.endDate)}</dd>
           </div>
-          <div>
-            <dt>Grupo</dt>
-            <dd>
-              De {trip.groupMin} a {trip.groupMax} personas
-            </dd>
-          </div>
+          {trip.departureCity && (
+            <div>
+              <dt>Salida</dt>
+              <dd>Desde {trip.departureCity}</dd>
+            </div>
+          )}
+          {trip.groupMin && trip.groupMax && (
+            <div>
+              <dt>Grupo</dt>
+              <dd>
+                De {trip.groupMin} a {trip.groupMax} personas
+              </dd>
+            </div>
+          )}
+          {trip.singleSupplement && (
+            <div>
+              <dt>Habitación individual</dt>
+              <dd>+{formatPrice(trip.singleSupplement)}</dd>
+            </div>
+          )}
           {trip.extras?.map((extra) => (
             <div key={extra.title}>
-              <dt>{extra.title}</dt>
+              <dt>
+                {extra.title}
+                {extra.note && <span className={styles.extraNote}>{extra.note}</span>}
+              </dt>
               <dd>{formatPrice(extra.price)}</dd>
             </div>
           ))}
@@ -77,8 +94,10 @@ export default function BookingCard({ trip }: BookingCardProps) {
         </div>
 
         <p className={styles.footnote}>
-          Vuelos no incluidos: te ayudamos a encontrarlos. Te explicamos las condiciones de reserva
-          antes de cualquier pago.
+          {trip.departureCity
+            ? `Vuelos desde ${trip.departureCity} incluidos.`
+            : "Vuelos no incluidos: te ayudamos a encontrarlos."}{" "}
+          Te explicamos las condiciones de reserva antes de cualquier pago.
         </p>
       </div>
 

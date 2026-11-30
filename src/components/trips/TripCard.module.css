@@ -48,6 +48,34 @@
   transform: scale(1.04);
 }
 
+/* Sin foto: fondo azul de marca con el destino en grande */
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end start;
+  padding: var(--sp-5);
+  background:
+    radial-gradient(circle at 80% 20%, rgb(212 154 42 / 0.35), transparent 40%),
+    var(--c-brand);
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-2xl);
+  line-height: 1;
+  color: #fff;
+}
+
+.badge {
+  position: absolute;
+  top: var(--sp-3);
+  left: var(--sp-3);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-pill);
+  background: rgb(250 251 252 / 0.92);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
 .name {
   margin-top: var(--sp-4);
   font-size: var(--fs-lg);

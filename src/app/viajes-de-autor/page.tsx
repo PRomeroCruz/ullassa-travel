@@ -6,9 +6,8 @@ import { trips } from "@/data/trips";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Viajes de autor en grupos reducidos",
-  description:
-    "Próximas salidas en grupo reducido a Patagonia, Bali, Perú y México. Fechas cerradas, itinerarios de autor y acompañamiento durante todo el viaje.",
+  title: "Viajes de autor y circuitos en grupo",
+  description: `Próximas salidas en grupo a ${trips.map((trip) => trip.destination).join(", ")}. Fechas cerradas, itinerarios pensados al detalle y acompañamiento durante todo el viaje.`,
   alternates: { canonical: "/viajes-de-autor" },
 };
 
@@ -20,8 +19,8 @@ export default function TripsPage() {
           <Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Viajes de autor" }]} />
           <h1 className={styles.title}>Viajes de autor</h1>
           <p className={styles.lead}>
-            Salidas en grupos reducidos, con fechas cerradas y un itinerario pensado al detalle.
-            Lejos del turismo masivo y con tiempo para sentir cada destino.
+            Salidas en grupo con fechas cerradas y un itinerario pensado al detalle: viajes de autor
+            en grupos reducidos y circuitos con guía desde España.
           </p>
         </div>
       </section>

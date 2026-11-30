@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/sobre-mi" },
 };
 
-const largestGroup = Math.max(...trips.map((trip) => trip.groupMax));
+const largestGroup = Math.max(...trips.map((trip) => trip.groupMax ?? 0));
 
 const facts = [
   { value: "+15", label: "años trabajando en el turismo" },

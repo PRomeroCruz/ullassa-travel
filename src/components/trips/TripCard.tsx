@@ -26,14 +26,24 @@ export default function TripCard({ trip, headingLevel = "h3", shape = "portrait"
       </p>
 
       <div className={`${styles.media} ${shape === "landscape" ? styles.landscape : ""}`}>
-        <Image
-          src={trip.image}
-          alt=""
-          fill
-          sizes={shape === "landscape" ? SIZES_LANDSCAPE : SIZES_PORTRAIT}
-          className={styles.image}
-          style={{ objectPosition: trip.imagePosition }}
-        />
+        {trip.image ? (
+          <Image
+            src={trip.image}
+            alt=""
+            fill
+            sizes={shape === "landscape" ? SIZES_LANDSCAPE : SIZES_PORTRAIT}
+            className={styles.image}
+            style={{ objectPosition: trip.imagePosition }}
+          />
+        ) : (
+          // Sin foto todavía: fondo de marca con el nombre del destino
+          <span className={styles.placeholder} aria-hidden="true">
+            {trip.destination}
+          </span>
+        )}
+        {trip.category && trip.category !== "Viaje de autor" && (
+          <span className={styles.badge}>{trip.category}</span>
+        )}
       </div>
 
       <Heading className={styles.name}>
