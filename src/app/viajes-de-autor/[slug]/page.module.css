@@ -1,0 +1,333 @@
+/* ---------- Cabecera con foto ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: max(32rem, 78svh);
+  margin-top: calc(var(--header-h) * -1);
+  padding-block: calc(var(--header-h) + var(--sp-7)) calc(var(--sp-8) + 2rem);
+  overflow: hidden;
+  background: var(--c-ink);
+  color: #fff;
+}
+
+.heroImage {
+  z-index: -2;
+  object-fit: cover;
+  animation: settle 9s var(--ease) both;
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgb(19 35 58 / 0.5) 0%, rgb(19 35 58 / 0) 30%),
+    linear-gradient(0deg, rgb(19 35 58 / 0.85) 0%, rgb(19 35 58 / 0.25) 55%, rgb(19 35 58 / 0) 80%);
+}
+
+.heroContent {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.heroDestination {
+  margin-top: var(--sp-4);
+  font-size: var(--fs-md);
+  color: rgb(255 255 255 / 0.85);
+}
+
+.heroTitle {
+  max-width: 20ch;
+  font-size: clamp(2.4rem, 1.4rem + 3.8vw, 4.8rem);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Datos clave (se superponen a la foto) ---------- */
+
+.facts {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: calc((var(--sp-8)) * -1);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-menu);
+}
+
+.facts div {
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.facts div:nth-child(odd) {
+  border-right: 1px solid var(--c-line);
+}
+
+.facts div:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--c-line);
+}
+
+.facts dt {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+.facts dd {
+  margin: var(--sp-1) 0 0;
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-md);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Contenido ---------- */
+
+.layout {
+  display: grid;
+  gap: var(--sp-8);
+  padding-block: var(--sp-8) var(--sp-9);
+}
+
+.block + .block {
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-8);
+  border-top: 1px solid var(--c-line);
+}
+
+.blockTitle {
+  margin-bottom: var(--sp-5);
+  font-size: var(--fs-xl);
+}
+
+.intro {
+  max-width: 60ch;
+  font-size: var(--fs-md);
+  line-height: 1.65;
+}
+
+.note {
+  max-width: 60ch;
+  margin-top: var(--sp-4);
+  color: var(--c-ink-soft);
+}
+
+.note strong {
+  color: var(--c-ink);
+  font-weight: 600;
+}
+
+/* Destacados con el punto dorado del sol */
+.highlights {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.highlights li {
+  position: relative;
+  padding-left: var(--sp-5);
+}
+
+.highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--c-accent);
+}
+
+/* Itinerario: línea vertical que une las etapas */
+.itinerary {
+  position: relative;
+  display: grid;
+  gap: var(--sp-6);
+  list-style: none;
+}
+
+.itinerary::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.3rem;
+  width: 1px;
+  background: var(--c-line);
+}
+
+.stage {
+  position: relative;
+  padding-left: var(--sp-6);
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid var(--c-brand);
+  border-radius: 50%;
+  background: var(--c-bg);
+}
+
+.stageDays {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-brand);
+}
+
+.stageTitle {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-lg);
+}
+
+.stageText {
+  max-width: 58ch;
+  margin-top: var(--sp-2);
+  color: var(--c-ink-soft);
+}
+
+/* Incluye / No incluye */
+.columns {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.listTitle {
+  margin-bottom: var(--sp-3);
+  font-family: var(--ff-body), system-ui, sans-serif;
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+
+.checklist {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.checklist li {
+  position: relative;
+  padding-left: var(--sp-6);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+.checklist li::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.yes li::before {
+  content: "✓";
+  background: rgb(30 53 85 / 0.1);
+  color: var(--c-brand);
+}
+
+.no li::before {
+  content: "–";
+  background: rgb(86 99 122 / 0.12);
+  color: var(--c-ink-soft);
+}
+
+.no li {
+  color: var(--c-ink-soft);
+}
+
+.level {
+  display: grid;
+  gap: var(--sp-3);
+  max-width: 60ch;
+  padding-left: var(--sp-5);
+}
+
+/* ---------- Otros viajes ---------- */
+
+.others {
+  padding-block: var(--sp-9);
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-line);
+}
+
+.othersTitle {
+  margin-bottom: var(--sp-7);
+  font-size: var(--fs-2xl);
+}
+
+.othersGrid {
+  display: grid;
+  gap: var(--sp-7) var(--sp-5);
+}
+
+@media (min-width: 40rem) {
+  .othersGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .facts div {
+    padding: var(--sp-5) var(--sp-6);
+  }
+
+  .facts div:nth-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .facts div:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .facts div + div {
+    border-left: 1px solid var(--c-line);
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: var(--sp-9);
+  }
+
+  /* La tarjeta de reserva acompaña al hacer scroll */
+  .aside {
+    position: sticky;
+    top: calc(var(--header-h) + var(--sp-5));
+    align-self: start;
+  }
+
+  .othersGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
