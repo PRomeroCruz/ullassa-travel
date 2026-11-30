@@ -72,7 +72,7 @@ export const trips: Trip[] = [
     destination: "Patagonia",
     title: "Patagonia: de las ballenas al fin del mundo",
     subtitle: "Chile y Argentina",
-    image: "/images/viajes/patagonia.webp",
+    image: "/images/viajes/patagonia-cuernos-del-paine.webp",
     imageCredit: "Marek Piwnicki",
     gallery: [
       { src: "/images/viajes/patagonia/torres-del-paine-guanacos.webp", alt: "Guanacos frente a las Torres del Paine", width: 1600, height: 1028, credit: "Alex Wolowiecki" },
@@ -158,7 +158,7 @@ export const trips: Trip[] = [
     destination: "Bali",
     title: "Bali en grupo reducido, para desconectar y volver a sentirte",
     subtitle: "Con Eva G.",
-    image: "/images/viajes/bali.webp",
+    image: "/images/viajes/bali-ulun-danu-bratan.webp",
     imagePosition: "center 45%",
     imageCredit: "Aron Visuals",
     gallery: [
@@ -240,7 +240,7 @@ export const trips: Trip[] = [
     destination: "Perú",
     title: "Perú: Valle Sagrado, Trekking Salkantay y Machu Picchu",
     subtitle: "Valle Sagrado y Trekking Salkantay",
-    image: "/images/viajes/peru-trekking-salkantay.webp",
+    image: "/images/viajes/peru-laguna-humantay.webp",
     imageCredit: "Giacomo Buzzao",
     gallery: [
       { src: "/images/viajes/peru-trekking-salkantay/laguna-humantay.webp", alt: "Laguna Humantay entre nubes", width: 1200, height: 1600, credit: "Luis Lanca" },
@@ -309,7 +309,7 @@ export const trips: Trip[] = [
     destination: "México",
     title: "México en el Día de Muertos",
     subtitle: "Fiesta de Muertos",
-    image: "/images/viajes/mexico.webp",
+    image: "/images/viajes/mexico-papel-picado.webp",
     imagePosition: "center 30%",
     imageCredit: "Edgar Cavazos",
     gallery: [
