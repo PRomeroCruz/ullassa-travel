@@ -331,3 +331,9 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.credits {
+  margin-top: var(--sp-8);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}

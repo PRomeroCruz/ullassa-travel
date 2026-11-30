@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import BookingCard from "@/components/trips/BookingCard";
+import Gallery from "@/components/trips/Gallery";
 import TripCard from "@/components/trips/TripCard";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { site } from "@/data/site";
@@ -71,6 +72,19 @@ function tripJsonLd(trip: Trip) {
       telephone: site.contact.phone,
     },
   };
+}
+
+/** Autores de las fotos del viaje, en letra pequeña al final del contenido. */
+function PhotoCredits({ trip }: { trip: Trip }) {
+  const names = [trip.imageCredit, ...(trip.gallery ?? []).map((image) => image.credit)];
+  const unique = [...new Set(names.filter(Boolean))];
+  if (unique.length === 0) return null;
+
+  return (
+    <p className={styles.credits}>
+      Fotografías de {unique.join(", ")} en Unsplash.
+    </p>
+  );
 }
 
 export default async function TripPage({ params }: TripPageProps) {
@@ -167,6 +181,15 @@ export default async function TripPage({ params }: TripPageProps) {
             </ul>
           </section>
 
+          {trip.gallery && trip.gallery.length > 0 && (
+            <section className={styles.block} aria-labelledby="galeria-titulo">
+              <h2 id="galeria-titulo" className={styles.blockTitle}>
+                Galería
+              </h2>
+              <Gallery images={trip.gallery} title={trip.destination} />
+            </section>
+          )}
+
           <section className={styles.block} aria-labelledby="itinerario-titulo">
             <h2 id="itinerario-titulo" className={styles.blockTitle}>
               Itinerario
@@ -218,6 +241,8 @@ export default async function TripPage({ params }: TripPageProps) {
               </ul>
             </section>
           )}
+
+          <PhotoCredits trip={trip} />
         </div>
 
         <aside className={styles.aside} aria-label="Reserva">

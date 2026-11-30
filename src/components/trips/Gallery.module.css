@@ -1,0 +1,199 @@
+/* ---------- Mosaico ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 10rem;
+  gap: var(--sp-3);
+}
+
+.item {
+  position: relative;
+}
+
+/* Una sola foto: ocupa todo el ancho */
+.count1 {
+  grid-template-columns: 1fr;
+  grid-auto-rows: 22rem;
+}
+
+.count2 {
+  grid-auto-rows: 14rem;
+}
+
+.count4 {
+  grid-auto-rows: 13rem;
+}
+
+/* Seis fotos: la primera destaca más grande */
+.count6 .item:first-child,
+.count6 .item:last-child {
+  grid-column: span 2;
+}
+
+.thumb {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--c-line);
+  cursor: zoom-in;
+}
+
+.thumbImage {
+  object-fit: cover;
+  transition: transform 600ms var(--ease);
+}
+
+.thumb:hover .thumbImage {
+  transform: scale(1.04);
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 12rem;
+  }
+
+  .count1 {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 26rem;
+  }
+
+  .count2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 20rem;
+  }
+
+  .count4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 20rem;
+  }
+
+  .count6 .item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .count6 .item:last-child {
+    grid-column: span 1;
+  }
+}
+
+/* ---------- Visor a pantalla completa ---------- */
+
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 4.5rem var(--gutter) 2rem;
+  border: 0;
+  background: rgb(10 18 30 / 0.95);
+  color: #fff;
+}
+
+.dialog[open] {
+  display: grid;
+  place-items: center;
+}
+
+.dialog::backdrop {
+  background: rgb(10 18 30 / 0.6);
+}
+
+.figure {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-4);
+  max-width: 100%;
+}
+
+.full {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100svh - 11rem);
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+  animation: appear 300ms var(--ease);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.caption {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-1);
+  text-align: center;
+}
+
+.meta {
+  display: flex;
+  gap: var(--sp-4);
+  font-size: var(--fs-sm);
+  color: rgb(255 255 255 / 0.65);
+}
+
+.control {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 50%;
+  color: #fff;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.control:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+
+.control svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.close {
+  top: var(--sp-4);
+  right: var(--sp-4);
+}
+
+.prev,
+.next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.prev {
+  left: var(--sp-4);
+}
+
+.next {
+  right: var(--sp-4);
+}
+
+/* En móvil las flechas van abajo para no tapar la foto */
+@media (max-width: 47.99rem) {
+  .prev,
+  .next {
+    top: auto;
+    bottom: var(--sp-4);
+    transform: none;
+  }
+}

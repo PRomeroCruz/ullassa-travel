@@ -11,6 +11,15 @@ export type ItineraryStage = {
   description: string;
 };
 
+export type GalleryImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** Autor de la foto (las de Unsplash no lo exigen, pero es un detalle profesional). */
+  credit?: string;
+};
+
 export type TripExtra = {
   title: string;
   price: number;
@@ -30,6 +39,9 @@ export type Trip = {
    * Ej: "center 30%" para enseñar más la parte de arriba.
    */
   imagePosition?: string;
+  imageCredit?: string;
+  /** Fotos extra para la galería de la ficha del viaje. */
+  gallery?: GalleryImage[];
   /** Formato ISO: AAAA-MM-DD */
   startDate: string;
   endDate: string;
@@ -61,6 +73,11 @@ export const trips: Trip[] = [
     title: "Patagonia: de las ballenas al fin del mundo",
     subtitle: "Chile y Argentina",
     image: "/images/viajes/patagonia.webp",
+    imageCredit: "Marek Piwnicki",
+    gallery: [
+      { src: "/images/viajes/patagonia/torres-del-paine-guanacos.webp", alt: "Guanacos frente a las Torres del Paine", width: 1600, height: 1028, credit: "Alex Wolowiecki" },
+      { src: "/images/viajes/patagonia/guanaco-torres-del-paine.webp", alt: "Guanaco en Torres del Paine con las montañas al fondo", width: 1600, height: 1105, credit: "Joshua Woroniecki" },
+    ],
     startDate: "2027-03-17",
     endDate: "2027-04-02",
     days: 17,
@@ -142,7 +159,16 @@ export const trips: Trip[] = [
     title: "Bali en grupo reducido, para desconectar y volver a sentirte",
     subtitle: "Con Eva G.",
     image: "/images/viajes/bali.webp",
-    imagePosition: "center 70%",
+    imagePosition: "center 45%",
+    imageCredit: "Aron Visuals",
+    gallery: [
+      { src: "/images/viajes/bali/tegallalang.webp", alt: "Terrazas de arroz de Tegallalang", width: 1400, height: 1400, credit: "Alana Harris" },
+      { src: "/images/viajes/bali/ulun-danu-bratan.webp", alt: "Templo Ulun Danu Bratan entre la niebla", width: 1600, height: 1066, credit: "Bao Menglong" },
+      { src: "/images/viajes/bali/tegallalang-aereo.webp", alt: "Vista aérea de los arrozales de Tegallalang", width: 1050, height: 1400, credit: "Evgenii Rychkin" },
+      { src: "/images/viajes/bali/arrozal-templo.webp", alt: "Pequeño santuario en un arrozal balinés", width: 1600, height: 1200, credit: "Who’s Denilo" },
+      { src: "/images/viajes/bali/arrozales-palmeras.webp", alt: "Arrozales y palmeras vistos desde el aire", width: 1400, height: 1050, credit: "Michaela Böhm Rimakova" },
+      { src: "/images/viajes/bali/arrozales-selva.webp", alt: "Arrozales escondidos en la selva de Bali", width: 1199, height: 1600, credit: "Silas Baisch" },
+    ],
     startDate: "2027-05-15",
     endDate: "2027-05-27",
     days: 13,
@@ -215,6 +241,10 @@ export const trips: Trip[] = [
     title: "Perú: Valle Sagrado, Trekking Salkantay y Machu Picchu",
     subtitle: "Valle Sagrado y Trekking Salkantay",
     image: "/images/viajes/peru-trekking-salkantay.webp",
+    imageCredit: "Giacomo Buzzao",
+    gallery: [
+      { src: "/images/viajes/peru-trekking-salkantay/laguna-humantay.webp", alt: "Laguna Humantay entre nubes", width: 1200, height: 1600, credit: "Luis Lanca" },
+    ],
     startDate: "2027-06-24",
     endDate: "2027-07-06",
     days: 13,
@@ -280,6 +310,14 @@ export const trips: Trip[] = [
     title: "México en el Día de Muertos",
     subtitle: "Fiesta de Muertos",
     image: "/images/viajes/mexico.webp",
+    imagePosition: "center 30%",
+    imageCredit: "Edgar Cavazos",
+    gallery: [
+      { src: "/images/viajes/mexico/dia-de-muertos-velas.webp", alt: "Velas en un panteón durante el Día de Muertos", width: 1600, height: 1069, credit: "Caleb Hernández Belmonte" },
+      { src: "/images/viajes/mexico/dia-de-muertos-panteon.webp", alt: "Panteón iluminado en la noche de Día de Muertos", width: 1069, height: 1600, credit: "Caleb Hernández Belmonte" },
+      { src: "/images/viajes/mexico/holbox-columpio.webp", alt: "Columpio sobre el mar en Holbox", width: 1200, height: 1600, credit: "Alejandro Pérez" },
+      { src: "/images/viajes/mexico/holbox-calle.webp", alt: "Calle de Holbox", width: 1067, height: 1600, credit: "Nicole Arango Lang" },
+    ],
     startDate: "2027-10-22",
     endDate: "2027-11-04",
     days: 13,
