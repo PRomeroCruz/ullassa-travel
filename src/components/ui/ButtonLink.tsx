@@ -5,7 +5,8 @@ import styles from "./ButtonLink.module.css";
 type ButtonLinkProps = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary";
+  /** "light" y "outlineLight" son para usar sobre fotos o fondos oscuros. */
+  variant?: "primary" | "secondary" | "light" | "outlineLight";
 };
 
 /** Enlace con aspecto de botón, para las llamadas a la acción. */
