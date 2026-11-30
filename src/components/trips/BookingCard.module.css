@@ -173,3 +173,10 @@
   font-size: 0.8rem;
   opacity: 0.85;
 }
+
+/* "desde" pequeño delante del precio (viajes por libre) */
+.priceFrom {
+  font-family: var(--ff-body), system-ui, sans-serif;
+  font-size: var(--fs-base);
+  color: var(--c-ink-soft);
+}

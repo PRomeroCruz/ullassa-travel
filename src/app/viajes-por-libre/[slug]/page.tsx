@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import SocialIcon from "@/components/icons/SocialIcon";
+import PackageBookingCard from "@/components/packages/PackageBookingCard";
 import PackageCard from "@/components/packages/PackageCard";
 import PriceExplorer from "@/components/packages/PriceExplorer";
 import Gallery from "@/components/trips/Gallery";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { getPackage, lowestPrice, packages } from "@/data/packages";
-import { site } from "@/data/site";
 import { formatPrice } from "@/lib/format";
 import styles from "./page.module.css";
 
@@ -47,11 +46,6 @@ export default async function PackagePage({ params }: PackagePageProps) {
       ),
     ),
   ];
-  const subject = `Consulta: ${pkg.destination} por libre`;
-  const mailto = `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-    `Hola, Eva:\n\nMe interesa el viaje por libre a ${pkg.destination}.\n\nFechas aproximadas:\nAeropuerto de salida:\nNúmero de personas:\nHotel que me interesa:\n\nGracias.`,
-  )}`;
-
   return (
     <>
       <section className={`${styles.hero} ${pkg.image ? styles.heroWithImage : ""}`}>
@@ -154,25 +148,7 @@ export default async function PackagePage({ params }: PackagePageProps) {
         </div>
 
         <aside className={styles.aside} aria-label="Consultar precio">
-          <div className={styles.card}>
-            <p className={styles.cardTitle}>Consulta precio para tus fechas</p>
-            <p className={styles.cardText}>
-              Dinos cuándo quieres viajar, desde qué aeropuerto y qué hotel te gusta, y te pasamos el
-              precio final.
-            </p>
-            <a
-              href={site.contact.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.primary}
-            >
-              <SocialIcon name="whatsapp" className={styles.icon} />
-              Escribir a Eva por WhatsApp
-            </a>
-            <a href={mailto} className={styles.secondary}>
-              Consultar por email
-            </a>
-          </div>
+          <PackageBookingCard pkg={pkg} />
         </aside>
       </div>
 
