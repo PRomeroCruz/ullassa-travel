@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import PackageBookingCard from "@/components/packages/PackageBookingCard";
 import PackageCard from "@/components/packages/PackageCard";
 import PriceExplorer from "@/components/packages/PriceExplorer";
 import Gallery from "@/components/trips/Gallery";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import FactsBar from "@/components/ui/FactsBar";
+import PageHero from "@/components/ui/PageHero";
 import { getPackage, lowestPrice, packages } from "@/data/packages";
 import { formatPrice } from "@/lib/format";
 import styles from "./page.module.css";
@@ -48,59 +49,28 @@ export default async function PackagePage({ params }: PackagePageProps) {
   ];
   return (
     <>
-      <section className={`${styles.hero} ${pkg.image ? styles.heroWithImage : ""}`}>
-        {pkg.image && (
-          <>
-            <Image
-              src={pkg.image}
-              alt=""
-              fill
-              sizes="100vw"
-              loading="eager"
-              fetchPriority="high"
-              className={styles.heroImage}
-              style={{ objectPosition: pkg.imagePosition }}
-            />
-            <div className={styles.heroOverlay} />
-          </>
-        )}
-        <div className={`container ${styles.heroContent}`}>
-          <Breadcrumbs
-            light
-            items={[
-              { label: "Inicio", href: "/" },
-              { label: "Viajes por libre", href: "/viajes-por-libre" },
-              { label: pkg.destination },
-            ]}
-          />
-          <p className={styles.kicker}>Viaje por libre</p>
-          <h1 className={styles.title}>{pkg.destination}</h1>
-          <p className={styles.subtitle}>{pkg.subtitle}</p>
-        </div>
-      </section>
+      <PageHero image={pkg.image} imagePosition={pkg.imagePosition} size="compact" withFacts>
+        <Breadcrumbs
+          light
+          items={[
+            { label: "Inicio", href: "/" },
+            { label: "Viajes por libre", href: "/viajes-por-libre" },
+            { label: pkg.destination },
+          ]}
+        />
+        <p className={styles.kicker}>Viaje por libre</p>
+        <h1 className={styles.title}>{pkg.destination}</h1>
+        <p className={styles.subtitle}>{pkg.subtitle}</p>
+      </PageHero>
 
-      <div className="container">
-        <dl className={styles.facts}>
-          <div>
-            <dt>Temporada</dt>
-            <dd>{pkg.season}</dd>
-          </div>
-          <div>
-            <dt>Duración</dt>
-            <dd>
-              {pkg.days} días, {pkg.nights} noches
-            </dd>
-          </div>
-          <div>
-            <dt>Vuelos</dt>
-            <dd>{pkg.airline}</dd>
-          </div>
-          <div>
-            <dt>Precio</dt>
-            <dd>Desde {formatPrice(lowestPrice(pkg))}</dd>
-          </div>
-        </dl>
-      </div>
+      <FactsBar
+        facts={[
+          { label: "Temporada", value: pkg.season },
+          { label: "Duración", value: `${pkg.days} días, ${pkg.nights} noches` },
+          { label: "Vuelos", value: pkg.airline },
+          { label: "Precio", value: `Desde ${formatPrice(lowestPrice(pkg))}` },
+        ]}
+      />
 
       <div className={`container ${styles.layout}`}>
         <div className={styles.main}>

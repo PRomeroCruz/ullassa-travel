@@ -1,0 +1,44 @@
+.facts {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: calc(var(--sp-8) * -1);
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-menu);
+}
+
+/* Separadores con "outline" para no depender de qué casilla es par o impar */
+.fact {
+  padding: var(--sp-4) var(--sp-5);
+  outline: 1px solid var(--c-line);
+}
+
+.fact dt {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+.fact dd {
+  margin: var(--sp-1) 0 0;
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-md);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 64rem) {
+  .facts {
+    /* Todas las casillas en una fila, del mismo ancho, sean 3, 4 o 5 */
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .fact {
+    padding: var(--sp-5) var(--sp-6);
+  }
+}

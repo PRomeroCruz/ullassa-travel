@@ -4,14 +4,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { mainNav, site } from "@/data/site";
-import { trips } from "@/data/trips";
-import { formatDateRange } from "@/lib/format";
+import { hasPhotoHero } from "@/lib/routes";
 import Logo from "./Logo";
 import styles from "./Header.module.css";
 
 const DESKTOP_QUERY = "(min-width: 60rem)";
 
-export default function Header() {
+/** Lo justo para el menú: los viajes llegan ya filtrados (solo los próximos) desde el servidor. */
+export type MenuTrip = {
+  slug: string;
+  destination: string;
+  dates: string;
+};
+
+export default function Header({ trips }: { trips: MenuTrip[] }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [tripsOpen, setTripsOpen] = useState(false);
@@ -73,13 +79,8 @@ export default function Header() {
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-  // En páginas con foto a pantalla completa (portada y fichas de viaje), la cabecera
-  // va transparente y en blanco sobre la foto hasta hacer scroll
-  const hasPhotoHero =
-    pathname === "/" ||
-    pathname === "/viajes-a-medida" ||
-    /^\/viajes-(de-autor|por-libre)\/[^/]+$/.test(pathname);
-  const overHero = hasPhotoHero && !scrolled && !menuOpen;
+  // En páginas con foto a pantalla completa, la cabecera va transparente y en blanco hasta hacer scroll
+  const overHero = hasPhotoHero(pathname) && !scrolled && !menuOpen;
   const headerClass = [
     styles.header,
     scrolled ? styles.solid : "",
@@ -145,7 +146,7 @@ export default function Header() {
                       >
                         <span className={styles.tripName}>{trip.destination}</span>
                         <span className={styles.tripDates}>
-                          {formatDateRange(trip.startDate, trip.endDate)}
+                          {trip.dates}
                         </span>
                       </Link>
                     </li>

@@ -4,6 +4,7 @@ import ContactForm from "@/components/forms/ContactForm";
 import SocialIcon from "@/components/icons/SocialIcon";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import ButtonLink from "@/components/ui/ButtonLink";
+import PageHero from "@/components/ui/PageHero";
 import { customDestinations } from "@/data/home";
 import { site } from "@/data/site";
 import styles from "./page.module.css";
@@ -44,31 +45,19 @@ const steps = [
 export default function CustomTripsPage() {
   return (
     <>
-      <section className={styles.hero}>
-        <Image
-          src="/images/a-medida/avion-nubes.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          loading="eager"
-          fetchPriority="high"
-          className={styles.heroImage}
-        />
-        <div className={styles.heroOverlay} />
-        <div className={`container ${styles.heroContent}`}>
-          <Breadcrumbs light items={[{ label: "Inicio", href: "/" }, { label: "Viajes a medida" }]} />
-          <h1 className={styles.heroTitle}>Tu viaje, diseñado solo para ti</h1>
-          <p className={styles.heroLead}>
-            Un itinerario 100 % personalizado para ti, tu pareja, tu familia o tu grupo de amigos,
-            cuidando cada detalle.
-          </p>
-          <div className={styles.heroActions}>
-            <ButtonLink href="#solicitud" variant="light">
-              Cuéntanos tu idea
-            </ButtonLink>
-          </div>
+      <PageHero image="/images/a-medida/avion-nubes.webp" imagePosition="center 40%">
+        <Breadcrumbs light items={[{ label: "Inicio", href: "/" }, { label: "Viajes a medida" }]} />
+        <h1 className={styles.heroTitle}>Tu viaje, diseñado solo para ti</h1>
+        <p className={styles.heroLead}>
+          Un itinerario 100 % personalizado para ti, tu pareja, tu familia o tu grupo de amigos,
+          cuidando cada detalle.
+        </p>
+        <div className={styles.heroActions}>
+          <ButtonLink href="#solicitud" variant="light">
+            Cuéntanos tu idea
+          </ButtonLink>
         </div>
-      </section>
+      </PageHero>
 
       <section className={styles.section} aria-labelledby="para-quien">
         <div className="container">

@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
+import { isDetailPage } from "@/lib/routes";
 import SocialIcon from "@/components/icons/SocialIcon";
 import styles from "./WhatsAppButton.module.css";
 
@@ -10,8 +11,7 @@ export default function WhatsAppButton() {
   const pathname = usePathname();
 
   // En las fichas de viaje ya hay una tarjeta con WhatsApp (y barra inferior en móvil)
-  const isTripPage = /^\/viajes-(de-autor|por-libre)\/[^/]+$/.test(pathname);
-  if (isTripPage) return null;
+  if (isDetailPage(pathname)) return null;
 
   return (
     <a

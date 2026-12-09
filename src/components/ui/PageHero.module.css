@@ -1,0 +1,60 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  /* Sube por debajo de la cabecera, que va transparente encima */
+  margin-top: calc(var(--header-h) * -1);
+  padding-block: calc(var(--header-h) + var(--sp-7)) var(--sp-8);
+  overflow: hidden;
+  background: var(--c-ink);
+  color: #fff;
+}
+
+.withImage {
+  min-height: max(32rem, 75svh);
+}
+
+.compact.withImage {
+  min-height: max(30rem, 68svh);
+}
+
+/* Sin foto: azul de la marca con el brillo dorado del sol del logo */
+.plain {
+  background:
+    radial-gradient(circle at 85% 18%, rgb(212 154 42 / 0.3), transparent 35%),
+    var(--c-brand);
+}
+
+.withFacts {
+  padding-bottom: calc(var(--sp-8) + 2rem);
+}
+
+.image {
+  z-index: -2;
+  object-fit: cover;
+  animation: settle 9s var(--ease) both;
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgb(19 35 58 / 0.55) 0%, rgb(19 35 58 / 0) 30%),
+    linear-gradient(0deg, rgb(19 35 58 / 0.9) 0%, rgb(19 35 58 / 0.4) 50%, rgb(19 35 58 / 0) 82%);
+}
+
+.content {
+  display: grid;
+  gap: var(--sp-4);
+}

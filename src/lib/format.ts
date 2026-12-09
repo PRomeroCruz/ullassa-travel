@@ -28,15 +28,6 @@ export function formatDateRange(start: string, end: string): string {
   return `${a.day}–${b.day} ${MONTHS[b.month]} ${b.year}`;
 }
 
-/** Días totales del viaje, contando el día de salida y el de vuelta. */
-export function tripLength(start: string, end: string): number {
-  const toUTC = (iso: string) => {
-    const { day, month, year } = parseDate(iso);
-    return Date.UTC(year, month, day);
-  };
-  return Math.round((toUTC(end) - toUTC(start)) / 86_400_000) + 1;
-}
-
 /** "4695" → "4.695 €". Sin Intl, para que servidor y navegador coincidan. */
 export function formatPrice(euros: number): string {
   return `${String(euros).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} €`;

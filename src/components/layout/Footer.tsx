@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { legalNav, mainNav, site } from "@/data/site";
-import { trips } from "@/data/trips";
-import { formatDateRange } from "@/lib/format";
+import { getUpcomingTrips, tripDates } from "@/data/trips";
 import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
 import SocialIcon from "@/components/icons/SocialIcon";
 import Logo from "./Logo";
@@ -9,6 +8,7 @@ import styles from "./Footer.module.css";
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const trips = getUpcomingTrips();
 
   return (
     <footer className={styles.footer}>
@@ -40,7 +40,7 @@ export default function Footer() {
                 <li key={trip.slug}>
                   <Link href={`/viajes-de-autor/${trip.slug}`}>{trip.destination}</Link>
                   <span className={styles.dates}>
-                    {formatDateRange(trip.startDate, trip.endDate)}
+                    {tripDates(trip)}
                   </span>
                 </li>
               ))}
