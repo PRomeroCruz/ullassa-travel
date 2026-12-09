@@ -33,6 +33,7 @@
 
 .price {
   margin-top: var(--sp-4);
+  white-space: nowrap;
   font-family: var(--ff-display), Georgia, serif;
   font-size: var(--fs-2xl);
   line-height: 1;
@@ -174,9 +175,11 @@
   opacity: 0.85;
 }
 
-/* "desde" pequeño delante del precio (viajes por libre) */
+/* "desde" en pequeño encima del precio (varias salidas y viajes por libre) */
 .priceFrom {
+  display: block;
+  margin-bottom: var(--sp-1);
   font-family: var(--ff-body), system-ui, sans-serif;
-  font-size: var(--fs-base);
+  font-size: var(--fs-sm);
   color: var(--c-ink-soft);
 }

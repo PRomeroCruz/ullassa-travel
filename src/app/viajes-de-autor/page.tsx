@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import TripCard from "@/components/trips/TripCard";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import ButtonLink from "@/components/ui/ButtonLink";
-import { trips } from "@/data/trips";
+import { getUpcomingTrips } from "@/data/trips";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Viajes de autor y circuitos en grupo",
-  description: `Próximas salidas en grupo a ${trips.map((trip) => trip.destination).join(", ")}. Fechas cerradas, itinerarios pensados al detalle y acompañamiento durante todo el viaje.`,
+  description: `Próximas salidas en grupo a ${getUpcomingTrips().map((trip) => trip.destination).join(", ")}. Fechas cerradas, itinerarios pensados al detalle y acompañamiento durante todo el viaje.`,
   alternates: { canonical: "/viajes-de-autor" },
 };
 
 export default function TripsPage() {
+  const trips = getUpcomingTrips();
   return (
     <>
       <section className={styles.header}>

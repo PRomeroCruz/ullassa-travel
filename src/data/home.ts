@@ -101,3 +101,10 @@ export const customDestinations = [
   { name: "Japón", image: "/images/a-medida/japon.webp", width: 934, height: 1400 },
   { name: "Costa Rica", image: "/images/a-medida/costa-rica.webp", width: 933, height: 1400 },
 ];
+
+/** Cómo apuntarse a un viaje en grupo, tal como lo explica Eva. Es un proceso en orden. */
+export const signupSteps = [
+  { title: "Formulario", text: "Lo rellenas aquí mismo. No es una reserva." },
+  { title: "Charla con Eva", text: "Os conocéis y le cuentas qué buscas." },
+  { title: "Si encaja", text: "Eva te explica los pasos de reserva por escrito." },
+];

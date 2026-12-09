@@ -3,7 +3,7 @@ import Image from "next/image";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { principles } from "@/data/home";
-import { trips } from "@/data/trips";
+import { getUpcomingTrips } from "@/data/trips";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -13,14 +13,19 @@ export const metadata: Metadata = {
   alternates: { canonical: "/sobre-mi" },
 };
 
-const largestGroup = Math.max(...trips.map((trip) => trip.groupMax ?? 0));
 
-const facts = [
-  { value: "+15", label: "años trabajando en el turismo" },
-  { value: "2022", label: "el año en que empezó a nacer Ullassa" },
-  { value: String(largestGroup), label: "viajeros por grupo, como máximo" },
-  { value: String(trips.length), label: "viajes de autor programados" },
-];
+
+/** Cifras: las dos últimas salen de los viajes programados, así se actualizan solas. */
+function getFacts() {
+  const trips = getUpcomingTrips();
+  const largestGroup = Math.max(0, ...trips.map((trip) => trip.groupMax ?? 0));
+  return [
+    { value: "+15", label: "años trabajando en el turismo" },
+    { value: "2022", label: "el año en que empezó a nacer Ullassa" },
+    ...(largestGroup ? [{ value: String(largestGroup), label: "viajeros por grupo, como máximo" }] : []),
+    { value: String(trips.length), label: "viajes en grupo programados" },
+  ];
+}
 
 /** La primera foto (vertical) ocupa dos filas; las otras dos, apaisadas, van a su derecha. */
 const photos = [
@@ -101,7 +106,7 @@ export default function AboutPage() {
       <section className={styles.factsSection} aria-label="Ullassa en cifras">
         <div className="container">
           <dl className={styles.facts}>
-            {facts.map((fact) => (
+            {getFacts().map((fact) => (
               <div key={fact.label} className={styles.fact}>
                 <dt>{fact.label}</dt>
                 <dd>{fact.value}</dd>

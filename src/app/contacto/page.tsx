@@ -4,6 +4,7 @@ import Faq from "@/components/home/Faq";
 import SocialIcon from "@/components/icons/SocialIcon";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { site } from "@/data/site";
+import { getUpcomingTrips } from "@/data/trips";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -100,7 +101,13 @@ export default function ContactPage() {
 
           <div className={styles.formCard}>
             <h2 className={styles.formTitle}>Envíanos un mensaje</h2>
-            <ContactForm kind="contacto" />
+            <ContactForm
+              kind="contacto"
+              subjectOptions={getUpcomingTrips().map((trip) => ({
+                value: trip.title,
+                label: `${trip.destination}: ${trip.subtitle}`,
+              }))}
+            />
           </div>
         </div>
       </section>

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Trip } from "@/data/trips";
-import { formatDateRange, formatPrice } from "@/lib/format";
+import { tripDates, type Trip } from "@/data/trips";
+import { formatPrice } from "@/lib/format";
 import styles from "./TripCard.module.css";
 
 const SIZES_PORTRAIT = "(min-width: 64rem) 25vw, (min-width: 40rem) 45vw, 80vw";
@@ -22,7 +22,7 @@ export default function TripCard({ trip, headingLevel = "h3", shape = "portrait"
   return (
     <article className={styles.card}>
       <p className={styles.when}>
-        <time dateTime={trip.startDate}>{formatDateRange(trip.startDate, trip.endDate)}</time>
+        <time dateTime={trip.startDate}>{tripDates(trip)}</time>
       </p>
 
       <div className={`${styles.media} ${shape === "landscape" ? styles.landscape : ""}`}>
@@ -54,7 +54,10 @@ export default function TripCard({ trip, headingLevel = "h3", shape = "portrait"
       <p className={styles.subtitle}>{trip.subtitle}</p>
       <p className={styles.meta}>
         <span>{trip.days} días</span>
-        <span className={styles.price}>{formatPrice(trip.price)}</span>
+        <span className={styles.price}>
+          {trip.departures && trip.departures.length > 1 && "desde "}
+          {formatPrice(trip.price)}
+        </span>
       </p>
     </article>
   );

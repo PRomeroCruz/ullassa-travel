@@ -3,9 +3,16 @@
 import Image from "next/image";
 import { useState } from "react";
 import ButtonLink from "@/components/ui/ButtonLink";
-import { trips, type Trip } from "@/data/trips";
-import { formatDateRange } from "@/lib/format";
 import styles from "./Hero.module.css";
+
+/** Una foto del pase: llega ya preparada desde el servidor (solo viajes próximos con foto). */
+export type HeroSlide = {
+  slug: string;
+  destination: string;
+  dates: string;
+  image: string;
+  imagePosition?: string;
+};
 
 /** Segundos que se muestra cada foto (debe coincidir con la animación de la barra en el CSS). */
 const SLIDE_SECONDS = 7;
@@ -15,9 +22,7 @@ const SLIDE_SECONDS = 7;
  * El cambio de foto lo marca el final de la animación de la barra de progreso,
  * así que no hace falta ningún setInterval.
  */
-export default function Hero() {
-  // Solo los viajes con foto entran en el pase de fotos
-  const slides = trips.filter((trip): trip is Trip & { image: string } => Boolean(trip.image));
+export default function Hero({ slides }: { slides: HeroSlide[] }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -73,7 +78,7 @@ export default function Hero() {
           <div className={styles.controlsMain}>
             <p className={styles.current} aria-hidden="true">
               <strong>{slides[active]?.destination}</strong>
-              {slides[active] && formatDateRange(slides[active].startDate, slides[active].endDate)}
+              {slides[active]?.dates}
             </p>
             <ul
             className={styles.tabs}
@@ -92,7 +97,7 @@ export default function Hero() {
                     >
                       <span className={styles.tabName}>{trip.destination}</span>
                       <span className={styles.tabDates}>
-                        {formatDateRange(trip.startDate, trip.endDate)}
+                        {trip.dates}
                       </span>
                       <span className={styles.bar} aria-hidden="true">
                         {isActive && (

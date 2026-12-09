@@ -1,11 +1,13 @@
 import SocialIcon from "@/components/icons/SocialIcon";
 import { site } from "@/data/site";
-import type { Trip } from "@/data/trips";
-import { formatDateRange, formatPrice } from "@/lib/format";
+import { tripDates, type Trip } from "@/data/trips";
+import { formatPrice } from "@/lib/format";
 import styles from "./BookingCard.module.css";
 
 type BookingCardProps = {
   trip: Trip;
+  /** El viaje ya terminó: se muestra como realizado y sin botón de apuntarse. */
+  isPast?: boolean;
 };
 
 const STATUS_LABEL: Record<Trip["status"], string> = {
@@ -14,41 +16,37 @@ const STATUS_LABEL: Record<Trip["status"], string> = {
   completo: "Grupo completo",
 };
 
-/** Enlace de email con el asunto ya escrito, para que la reserva llegue identificada. */
-function bookingMailto(trip: Trip): string {
-  const dates = formatDateRange(trip.startDate, trip.endDate);
-  const subject = `Reserva: ${trip.title} (${dates})`;
-  const body = `Hola, Eva:\n\nMe gustaría reservar plaza en el viaje "${trip.title}" (${dates}).\n\nNombre:\nNúmero de personas:\nTeléfono:\n\nGracias.`;
-  return `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
 /**
- * Tarjeta de reserva: fija en el lateral en escritorio
- * y como barra inferior en móvil.
+ * Tarjeta de reserva: fija en el lateral en escritorio y como barra inferior en móvil.
+ * El botón principal lleva al formulario "Cómo apuntarte" de la propia ficha.
  */
-export default function BookingCard({ trip }: BookingCardProps) {
-  const isFull = trip.status === "completo";
-  const mailto = bookingMailto(trip);
+export default function BookingCard({ trip, isPast = false }: BookingCardProps) {
+  const canSignUp = !isPast && trip.status !== "completo";
+  const hasDepartures = (trip.departures?.length ?? 0) > 1;
+  const dates = tripDates(trip);
 
   return (
     <>
       <div className={styles.card}>
-        <p className={`${styles.status} ${isFull ? styles.statusFull : ""}`}>
-          {STATUS_LABEL[trip.status]}
+        <p className={`${styles.status} ${canSignUp ? "" : styles.statusFull}`}>
+          {isPast ? "Viaje realizado" : STATUS_LABEL[trip.status]}
         </p>
 
-        <p className={styles.price}>{formatPrice(trip.price)}</p>
+        <p className={styles.price}>
+          {hasDepartures && <span className={styles.priceFrom}>desde</span>}
+          {formatPrice(trip.price)}
+        </p>
         <p className={styles.priceNote}>por persona, impuestos incluidos</p>
 
         <dl className={styles.details}>
           <div>
-            <dt>Fechas</dt>
-            <dd>{formatDateRange(trip.startDate, trip.endDate)}</dd>
+            <dt>{hasDepartures ? "Salidas" : "Fechas"}</dt>
+            <dd>{dates}</dd>
           </div>
           {trip.departureCity && (
             <div>
-              <dt>Salida</dt>
-              <dd>Desde {trip.departureCity}</dd>
+              <dt>Origen</dt>
+              <dd>{trip.departureCity}</dd>
             </div>
           )}
           {trip.groupMin && trip.groupMax && (
@@ -77,9 +75,9 @@ export default function BookingCard({ trip }: BookingCardProps) {
         </dl>
 
         <div className={styles.actions}>
-          {!isFull && (
-            <a href={mailto} className={styles.primary}>
-              Reservar mi plaza
+          {canSignUp && (
+            <a href="#apuntarme" className={styles.primary}>
+              Quiero apuntarme
             </a>
           )}
           <a
@@ -89,28 +87,33 @@ export default function BookingCard({ trip }: BookingCardProps) {
             className={styles.secondary}
           >
             <SocialIcon name="whatsapp" className={styles.icon} />
-            {isFull ? "Apuntarme a la lista de espera" : "Preguntar por WhatsApp"}
+            {canSignUp ? "Preguntar por WhatsApp" : "Preguntar por próximas salidas"}
           </a>
         </div>
 
         <p className={styles.footnote}>
           {trip.departureCity
             ? `Vuelos desde ${trip.departureCity} incluidos.`
-            : "Vuelos no incluidos: te ayudamos a encontrarlos."}{" "}
-          Te explicamos las condiciones de reserva antes de cualquier pago.
+            : "Vuelos no incluidos: Eva te ayuda a encontrarlos."}{" "}
+          Apuntarte no es una reserva: primero habláis.
         </p>
       </div>
 
       {/* Barra fija inferior en móvil */}
-      <div className={styles.bar}>
-        <div>
-          <p className={styles.barPrice}>{formatPrice(trip.price)}</p>
-          <p className={styles.barDates}>{formatDateRange(trip.startDate, trip.endDate)}</p>
+      {canSignUp && (
+        <div className={styles.bar}>
+          <div>
+            <p className={styles.barPrice}>
+              {hasDepartures && "desde "}
+              {formatPrice(trip.price)}
+            </p>
+            <p className={styles.barDates}>{dates}</p>
+          </div>
+          <a href="#apuntarme" className={styles.primary}>
+            Apuntarme
+          </a>
         </div>
-        <a href={isFull ? site.contact.whatsapp : mailto} className={styles.primary}>
-          {isFull ? "Lista de espera" : "Reservar"}
-        </a>
-      </div>
+      )}
     </>
   );
 }

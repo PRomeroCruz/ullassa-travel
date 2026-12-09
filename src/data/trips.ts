@@ -1,3 +1,5 @@
+import { formatDateRange } from "@/lib/format";
+
 /**
  * Viajes de autor. Datos sacados de la web actual de Ullassa Travel.
  * Más adelante vendrán de Firebase; mientras tanto, para añadir o cambiar
@@ -18,6 +20,30 @@ export type GalleryImage = {
   height: number;
   /** Autor de la foto (las de Unsplash no lo exigen, pero es un detalle profesional). */
   credit?: string;
+};
+
+/** Destacado: una línea, o un título con su explicación (se muestra como tarjeta). */
+export type Highlight = string | { title: string; text: string };
+
+/** Parada de la ruta, con las noches que se pasan en ella. */
+export type RouteStop = {
+  place: string;
+  nights: number;
+  note?: string;
+};
+
+/** Rasgo del viaje ("Cómo es el viaje"): ritmo, grupo, clima… */
+export type TripFeature = {
+  title: string;
+  text: string;
+};
+
+/** Salida con fecha propia (circuitos con varias fechas). */
+export type Departure = {
+  /** AAAA-MM-DD */
+  date: string;
+  double: number;
+  single?: number;
 };
 
 export type TripExtra = {
@@ -46,7 +72,7 @@ export type Trip = {
   /** Línea corta bajo el destino en las tarjetas. */
   subtitle: string;
   /** Tipo de viaje. Por defecto, "Viaje de autor". */
-  category?: "Viaje de autor" | "Circuito en grupo";
+  category?: "Viaje de autor" | "Circuito en grupo" | "Circuito sénior";
   /**
    * Foto principal, dentro de /public. Si falta, se muestra un fondo de color
    * con el nombre del destino y el viaje no sale en el pase de fotos de la portada.
@@ -64,8 +90,8 @@ export type Trip = {
   startDate: string;
   endDate: string;
   days: number;
-  nights: number;
-  /** Precio por persona en euros, impuestos incluidos. */
+  nights?: number;
+  /** Precio por persona en euros, impuestos incluidos (el más bajo si hay varias salidas). */
   price: number;
   /** Suplemento por habitación individual, si lo hay. */
   singleSupplement?: number;
@@ -78,7 +104,11 @@ export type Trip = {
   intro: string;
   /** Para quién está pensado, si aplica. */
   audience?: string;
-  highlights: string[];
+  highlights: Highlight[];
+  route?: RouteStop[];
+  features?: TripFeature[];
+  /** Si hay varias fechas de salida: startDate es la primera y endDate la vuelta de la última. */
+  departures?: Departure[];
   itinerary: ItineraryStage[];
   included: string[];
   notIncluded: string[];
@@ -112,15 +142,28 @@ export const trips: Trip[] = [
     groupMin: 8,
     groupMax: 14,
     status: "abierto",
-    coordination: "Eva acompaña al grupo de principio a fin.",
+    coordination: "Eva va contigo de principio a fin, con guías locales en cada destino.",
     intro:
       "Fiordos, glaciares, montañas y la Tierra del Fuego en un viaje de autor por Chile y Argentina. De Santiago a Buenos Aires pasando por Punta Arenas, Puerto Natales, El Calafate y Ushuaia, combinando los grandes paisajes con tiempo para disfrutarlos y la mejor comida local.",
     highlights: [
-      "Avistamiento de ballenas en el Parque Marino Francisco Coloane",
-      "Dos días completos en Torres del Paine, con navegación por el Lago Grey",
-      "Glaciar Perito Moreno desde las pasarelas y desde el agua",
-      "Ushuaia, Tierra del Fuego y el Canal Beagle",
-      "Ruta de la Centolla en 4x4 con almuerzo de centolla",
+      { title: "Ballenas jorobadas", text: "Navegación por el Parque Marino Francisco Coloane, si el mar acompaña." },
+      { title: "Torres del Paine", text: "Dos jornadas con guía privado y navegación por el Lago Grey hasta el glaciar." },
+      { title: "Glaciar Perito Moreno", text: "Pasarelas y navegación hasta la pared de hielo." },
+      { title: "Ushuaia", text: "Canal Beagle, Isla de los Lobos y Ruta de la Centolla en 4x4." },
+    ],
+    route: [
+      { place: "Santiago", nights: 2 },
+      { place: "Punta Arenas", nights: 3, note: "Ballenas" },
+      { place: "Puerto Natales", nights: 3, note: "Torres del Paine" },
+      { place: "El Calafate", nights: 2, note: "Perito Moreno" },
+      { place: "Ushuaia", nights: 3, note: "Fin del mundo" },
+      { place: "Buenos Aires", nights: 2 },
+    ],
+    features: [
+      { title: "No hace falta ser senderista", text: "Sin caminatas exigentes. Los días son largos por las distancias." },
+      { title: "Grupo de 8 a 14 personas", text: "Habitación doble compartida. No hay opción individual." },
+      { title: "Otoño austral", text: "Menos gente que en verano, unas 12 horas de luz y viento: vestimos por capas." },
+      { title: "Eva, contigo todo el viaje", text: "Con guías locales en destino y asistencia durante todo el programa." },
     ],
     itinerary: [
       {
@@ -159,24 +202,95 @@ export const trips: Trip[] = [
       },
     ],
     included: [
-      "15 noches en hoteles, en habitación doble compartida",
-      "Traslados privados en cada destino y paso fronterizo Chile–Argentina con tasas de aduana",
-      "Excursiones y navegaciones del itinerario (sujetas a la meteorología)",
-      "Entradas a la Cueva del Milodón y a los parques nacionales de Torres del Paine, Los Glaciares y Tierra del Fuego",
-      "Almuerzo en Santiago y en Torres del Paine, cena en Nativo Experience y almuerzo de centolla",
-      "Guías locales, asistencia en destino y seguro de asistencia en viaje",
+      "15 noches en 6 hoteles",
+      "Traslados privados y cruce de frontera",
+      "Excursiones, navegaciones y entradas del programa",
+      "Guías locales y asistencia en destino",
+      "Seguro de asistencia en viaje",
     ],
     notIncluded: [
-      "Vuelos internacionales e internos",
-      "Tasas aeroportuarias",
-      "Comidas, bebidas y excursiones no indicadas en el itinerario",
+      "Vuelos (Eva te ayuda a comprarlos cuando el grupo esté confirmado)",
+      "Comidas y bebidas que no figuren en el programa",
       "Propinas y gastos personales",
-      "Seguro de cancelación (se puede contratar aparte)",
+      "Seguro de cancelación (opcional)",
     ],
-    level: [
-      "No hace falta experiencia en senderismo.",
-      "En Torres del Paine hay miradores, lagos y paseos sencillos, no trekkings exigentes.",
-      "Algunas jornadas son largas por las distancias. Basta con calzado cómodo y costumbre de caminar.",
+  },
+  {
+    slug: "sri-lanka",
+    destination: "Sri Lanka",
+    title: "Encantos de Sri Lanka",
+    subtitle: "Templos, plantaciones de té y costa",
+    category: "Circuito sénior",
+    startDate: "2027-04-20",
+    endDate: "2027-06-24",
+    days: 10,
+    price: 1710,
+    departureCity: "Madrid",
+    departures: [
+      { date: "2027-04-20", double: 1790, single: 2230 },
+      { date: "2027-05-04", double: 1710, single: 2115 },
+      { date: "2027-05-18", double: 1735, single: 2140 },
+      { date: "2027-06-01", double: 1745, single: 2155 },
+      { date: "2027-06-15", double: 1880, single: 2285 },
+    ],
+    status: "abierto",
+    coordination: "Guía local de habla hispana durante todo el circuito.",
+    intro:
+      "Templos, plantaciones de té y costa en un circuito de 10 días pensado para viajeros sénior, con hoteles de 4*, pensión completa y el trayecto en tren entre montañas de Ambewela a Ella. Cinco salidas desde Madrid entre abril y junio de 2027.",
+    audience: "Circuito sénior, con todo organizado y pensión completa.",
+    highlights: [
+      "Polonnaruwa y los budas de Gal Vihara",
+      "Templos rupestres de Dambulla y el Templo del Diente de Buda en Kandy",
+      "Fábrica de té de Ceilán en la región de Nuwara Eliya",
+      "Tren panorámico entre montañas de Ambewela a Ella",
+      "Elephant Transit Home, centro de rehabilitación de crías de elefante",
+      "Los pescadores sobre pilotes y el fuerte de Galle",
+    ],
+    itinerary: [
+      { days: "Día 1", title: "Madrid → Colombo", description: "Salida en vuelo regular hacia Colombo, vía una ciudad intermedia. Noche, almuerzo y cena a bordo." },
+      { days: "Día 2", title: "Colombo → Habarana", description: "Llegada y visita panorámica de Colombo: Ayuntamiento, plaza de la Independencia, templo Gangaramaya, Pettah, Cinnamon Gardens y Galle Face Green. Continuación a Habarana, cena y alojamiento." },
+      { days: "Día 3", title: "Polonnaruwa", description: "Visita a Polonnaruwa, con los budas de Gal Vihara y la Cámara del Consejo de Nissankamalla. Almuerzo y cena. Opcionales: fortaleza de Sigiriya por la mañana (en el paquete opcional) y safari en Minneriya por la tarde." },
+      { days: "Día 4", title: "Dambulla → Matale → Kandy", description: "Templos rupestres de Dambulla y jardín de especias en Matale, con té de hierbas. Almuerzo. En Kandy, Templo del Diente de Buda y espectáculo de danza tradicional. Cena y alojamiento." },
+      { days: "Día 5", title: "Kandy → Ella", description: "Región de Nuwara Eliya y visita a una fábrica de té de Ceilán. Almuerzo y visita de la ciudad. Tren panorámico desde Ambewela a Ella, sujeto a disponibilidad. Cena y alojamiento." },
+      { days: "Día 6", title: "Ella → Buduruwagala → Udawalawe", description: "Parada en la cascada Ravana y visita al templo de Buduruwagala, con esculturas talladas en roca. Almuerzo, cena y alojamiento." },
+      { days: "Día 7", title: "Udawalawe", description: "Visita a Elephant Transit Home, centro de rehabilitación de crías de elefante. Almuerzo. Safari en jeep opcional en el Parque Nacional de Udawalawe (en el paquete opcional). Cena y alojamiento." },
+      { days: "Día 8", title: "Galle → Balapitiya → Beruwala", description: "Parada para ver a los pescadores sobre pilotes y visita al casco histórico y al fuerte de Galle. Almuerzo. Paseo en barco por el río Madu y continuación a Beruwala. Cena y alojamiento." },
+      { days: "Día 9", title: "Beruwala", description: "Excursión a un criadero de tortugas. Tiempo libre para disfrutar de la playa y del hotel, con almuerzo y cena." },
+      { days: "Día 10", title: "Beruwala → Colombo → Madrid", description: "Traslado al aeropuerto de Colombo y vuelo de regreso vía una ciudad intermedia. Llegada a Madrid." },
+    ],
+    included: [
+      "Vuelos regulares en clase turista y traslados aeropuerto–hotel–aeropuerto",
+      "Hoteles de 4* y pensión completa según itinerario",
+      "Transporte con aire acondicionado, guía local de habla hispana y entradas a las visitas incluidas",
+      "Agua embotellada durante la ruta, paquete de bienvenida y seguro de viaje",
+      "Tasas de aeropuerto y suplemento de carburante (525 €, sujetos a modificación)",
+    ],
+    notIncluded: [
+      "Visado",
+      "Bebidas, propinas y gastos personales",
+      "Permisos de foto o vídeo",
+      "Paquete de excursiones opcional",
+    ],
+    extras: [
+      {
+        title: "Paquete de excursiones opcional",
+        price: 155,
+        note: "Fortaleza de Sigiriya y safari en Udawalawe. Tarifa al reservar junto con el viaje.",
+      },
+    ],
+    hotels: [
+      { city: "Habarana", name: "Habarana Village by Cinnamon 4*" },
+      { city: "Kandy", name: "Grand Kandyan Hotel 4*" },
+      { city: "Ella", name: "Oakray Ella Gap Hotel 4*" },
+      { city: "Udawalawe", name: "Grand Udawalawa Hotel 4*" },
+      { city: "Beruwala", name: "Eden Resort and Spa 4*" },
+    ],
+    notes: [
+      "Precios por persona, con tasas aéreas. Hoteles previstos o similares.",
+      "El orden de las visitas puede variar. Las comidas pueden servirse en hoteles o restaurantes.",
+      "Si no hay billetes para el tren a Ella, el trayecto se hará en autobús.",
+      "Las excursiones opcionales solicitadas en destino van aparte y quedan sujetas a disponibilidad.",
+      "Sujeto a disponibilidad y a condiciones especiales de contratación y anulación.",
     ],
   },
   {
@@ -499,6 +613,49 @@ export const trips: Trip[] = [
   },
 ];
 
+/** Fecha de hoy en España, en formato AAAA-MM-DD. */
+function todayInSpain(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+}
+
+/** true si el viaje ya ha terminado. */
+export function isPastTrip(trip: Trip, today = todayInSpain()): boolean {
+  return trip.endDate < today;
+}
+
+/**
+ * Viajes que aún no han terminado, en orden de salida.
+ * Se usa en los listados: un viaje desaparece solo de la web al día siguiente de terminar.
+ */
+export function getUpcomingTrips(): Trip[] {
+  const today = todayInSpain();
+  return trips
+    .filter((trip) => !isPastTrip(trip, today))
+    .sort((a, b) => a.startDate.localeCompare(b.startDate));
+}
+
 export function getTrip(slug: string): Trip | undefined {
   return trips.find((trip) => trip.slug === slug);
+}
+
+const MONTHS_LONG = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+/**
+ * Texto de fechas para tarjetas y menús.
+ * Una salida: "15–27 may 2027". Varias: "5 salidas, abril–junio 2027".
+ */
+export function tripDates(trip: Trip): string {
+  if (trip.departures && trip.departures.length > 1) {
+    const first = Number(trip.departures[0].date.slice(5, 7)) - 1;
+    const last = Number(trip.departures.at(-1)!.date.slice(5, 7)) - 1;
+    const year = trip.departures[0].date.slice(0, 4);
+    const months = first === last ? MONTHS_LONG[first] : `${MONTHS_LONG[first]}–${MONTHS_LONG[last]}`;
+    return `${trip.departures.length} salidas, ${months} ${year}`;
+  }
+  return formatDateRange(trip.startDate, trip.endDate);
+}
+
+/** "13 días, 11 noches" o solo "10 días" si no se indican las noches. */
+export function tripDuration(trip: Trip): string {
+  return trip.nights ? `${trip.days} días, ${trip.nights} noches` : `${trip.days} días`;
 }

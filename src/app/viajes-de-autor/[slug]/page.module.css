@@ -1,51 +1,24 @@
-/* ---------- Cabecera con foto ---------- */
+/* La cabecera (PageHero) y los datos clave (FactsBar) son componentes compartidos.
+   Aquí solo está lo propio de la ficha de un viaje. */
 
-.hero {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: flex-end;
-  min-height: max(32rem, 78svh);
-  margin-top: calc(var(--header-h) * -1);
-  padding-block: calc(var(--header-h) + var(--sp-7)) calc(var(--sp-8) + 2rem);
-  overflow: hidden;
-  background: var(--c-ink);
-  color: #fff;
-}
-
-.heroImage {
-  z-index: -2;
-  object-fit: cover;
-  animation: settle 9s var(--ease) both;
-}
-
-@keyframes settle {
-  from {
-    transform: scale(1.08);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-.heroOverlay {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(180deg, rgb(19 35 58 / 0.5) 0%, rgb(19 35 58 / 0) 30%),
-    linear-gradient(0deg, rgb(19 35 58 / 0.85) 0%, rgb(19 35 58 / 0.25) 55%, rgb(19 35 58 / 0) 80%);
-}
-
-.heroContent {
-  display: grid;
-  gap: var(--sp-4);
-}
+/* ---------- Cabecera ---------- */
 
 .heroDestination {
   margin-top: var(--sp-4);
   font-size: var(--fs-md);
   color: rgb(255 255 255 / 0.85);
+}
+
+.heroBadge {
+  display: inline-block;
+  margin-right: var(--sp-3);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(6px);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  vertical-align: middle;
 }
 
 .heroTitle {
@@ -55,51 +28,20 @@
   letter-spacing: -0.02em;
 }
 
-/* ---------- Datos clave (se superponen a la foto) ---------- */
-
-.facts {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: calc((var(--sp-8)) * -1);
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-md);
-  background: var(--c-surface);
-  box-shadow: var(--shadow-menu);
-}
-
-.facts div {
-  padding: var(--sp-4) var(--sp-5);
-}
-
-.facts div:nth-child(odd) {
-  border-right: 1px solid var(--c-line);
-}
-
-.facts div:nth-child(-n + 2) {
-  border-bottom: 1px solid var(--c-line);
-}
-
-.facts dt {
-  font-size: var(--fs-sm);
-  color: var(--c-ink-soft);
-}
-
-.facts dd {
-  margin: var(--sp-1) 0 0;
-  font-family: var(--ff-display), Georgia, serif;
-  font-size: var(--fs-md);
-  line-height: 1.25;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---------- Contenido ---------- */
+/* ---------- Estructura ---------- */
 
 .layout {
   display: grid;
   gap: var(--sp-8);
   padding-block: var(--sp-8) var(--sp-9);
+}
+
+.main {
+  min-width: 0;
+}
+
+.block {
+  scroll-margin-top: calc(var(--header-h) + var(--sp-4));
 }
 
 .block + .block {
@@ -111,6 +53,14 @@
 .blockTitle {
   margin-bottom: var(--sp-5);
   font-size: var(--fs-xl);
+}
+
+.pastNotice {
+  margin-bottom: var(--sp-7);
+  padding: var(--sp-4) var(--sp-5);
+  border-left: 3px solid var(--c-accent);
+  border-radius: var(--radius-sm);
+  background: rgb(212 154 42 / 0.1);
 }
 
 .intro {
@@ -130,18 +80,75 @@
   font-weight: 600;
 }
 
-/* Destacados con el punto dorado del sol */
-.highlights {
+/* ---------- La ruta: paradas unidas por una línea con el sol del logo ---------- */
+
+.route {
+  position: relative;
+  display: grid;
+  gap: var(--sp-5);
+  list-style: none;
+}
+
+.route::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 0.45rem;
+  border-left: 1px dashed var(--c-line);
+}
+
+.stop {
+  position: relative;
+  padding-left: var(--sp-7);
+}
+
+.stop::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: var(--c-accent);
+  box-shadow: 0 0 0 4px rgb(212 154 42 / 0.2);
+}
+
+.stopPlace {
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-lg);
+  line-height: 1.2;
+}
+
+.stopMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-1);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+.stopMeta span {
+  font-weight: 600;
+  color: var(--c-brand);
+}
+
+/* ---------- Destacados y "Cómo es el viaje" ---------- */
+
+.highlights,
+.cards {
   display: grid;
   gap: var(--sp-3);
 }
 
-.highlights li {
+.highlight {
   position: relative;
   padding-left: var(--sp-5);
 }
 
-.highlights li::before {
+.highlight::before {
   content: "";
   position: absolute;
   left: 0;
@@ -152,7 +159,70 @@
   background: var(--c-accent);
 }
 
-/* Itinerario: línea vertical que une las etapas */
+.highlightCard {
+  padding: var(--sp-5);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+}
+
+.highlightCard p {
+  margin-top: var(--sp-2);
+  color: var(--c-ink-soft);
+}
+
+.cardTitle {
+  font-size: var(--fs-lg);
+}
+
+/* ---------- Fechas y precios (varias salidas) ---------- */
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+}
+
+.priceTable {
+  width: 100%;
+  min-width: 28rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.priceTable th,
+.priceTable td {
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--c-line);
+  text-align: right;
+}
+
+.priceTable thead th {
+  background: var(--c-brand);
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.priceTable th:first-child {
+  text-align: left;
+}
+
+.priceTable tbody th {
+  font-weight: 600;
+}
+
+.priceTable tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.best {
+  background: rgb(212 154 42 / 0.2);
+  font-weight: 700;
+}
+
+/* ---------- Itinerario: línea vertical que une las etapas ---------- */
+
 .itinerary {
   position: relative;
   display: grid;
@@ -204,7 +274,8 @@
   color: var(--c-ink-soft);
 }
 
-/* Incluye / No incluye */
+/* ---------- Incluye / No incluye ---------- */
+
 .columns {
   display: grid;
   gap: var(--sp-6);
@@ -259,11 +330,102 @@
   color: var(--c-ink-soft);
 }
 
+/* ---------- Hoteles y vuelos ---------- */
+
+.table {
+  display: grid;
+  border-top: 1px solid var(--c-line);
+}
+
+.tableRow,
+.flightRow {
+  display: grid;
+  gap: var(--sp-1) var(--sp-4);
+  padding-block: var(--sp-3);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.tableRow dt,
+.flightDate {
+  font-weight: 600;
+}
+
+.tableRow dd {
+  margin: 0;
+  color: var(--c-ink-soft);
+}
+
+.flightRow {
+  grid-template-columns: 4rem 4.5rem 1fr;
+  font-size: var(--fs-sm);
+}
+
+.flightCode {
+  color: var(--c-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
 .level {
   display: grid;
   gap: var(--sp-3);
   max-width: 60ch;
   padding-left: var(--sp-5);
+}
+
+/* ---------- Cómo apuntarte ---------- */
+
+.steps {
+  display: grid;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-6);
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+}
+
+.step p {
+  margin-top: var(--sp-1);
+  color: var(--c-ink-soft);
+}
+
+.stepNumber {
+  flex-shrink: 0;
+  font-family: var(--ff-display), Georgia, serif;
+  font-size: var(--fs-xl);
+  line-height: 1;
+  color: var(--c-accent);
+}
+
+.formCard {
+  padding: var(--sp-6);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+}
+
+/* ---------- Letra pequeña ---------- */
+
+.notes {
+  display: grid;
+  gap: var(--sp-1);
+  margin-top: var(--sp-8);
+  padding-left: 1.1rem;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
+}
+
+.credits {
+  margin-top: var(--sp-6);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
 }
 
 /* ---------- Otros viajes ---------- */
@@ -285,36 +447,31 @@
 }
 
 @media (min-width: 40rem) {
-  .othersGrid {
+  .othersGrid,
+  .columns,
+  .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .columns {
+  .highlights:has(.highlightCard) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tableRow {
+    grid-template-columns: 9rem 1fr;
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .step {
+    flex-direction: column;
+    gap: var(--sp-2);
   }
 }
 
 @media (min-width: 64rem) {
-  .facts {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .facts div {
-    padding: var(--sp-5) var(--sp-6);
-  }
-
-  .facts div:nth-child(-n + 2) {
-    border-bottom: 0;
-  }
-
-  .facts div:nth-child(odd) {
-    border-right: 0;
-  }
-
-  .facts div + div {
-    border-left: 1px solid var(--c-line);
-  }
-
   .layout {
     grid-template-columns: minmax(0, 1fr) 22rem;
     gap: var(--sp-9);
@@ -330,81 +487,8 @@
   .othersGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
 
-.credits {
-  margin-top: var(--sp-8);
-  font-size: var(--fs-sm);
-  color: var(--c-ink-soft);
-}
-
-.heroBadge {
-  display: inline-block;
-  margin-right: var(--sp-3);
-  padding: var(--sp-1) var(--sp-3);
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 0.18);
-  backdrop-filter: blur(6px);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  vertical-align: middle;
-}
-
-/* Sin foto: fondo de marca para la cabecera */
-.hero:not(:has(img)) {
-  background:
-    radial-gradient(circle at 85% 15%, rgb(212 154 42 / 0.3), transparent 35%),
-    var(--c-brand);
-}
-
-/* Tablas sencillas: hoteles y vuelos */
-.table {
-  display: grid;
-  border-top: 1px solid var(--c-line);
-}
-
-.tableRow,
-.flightRow {
-  display: grid;
-  gap: var(--sp-1) var(--sp-4);
-  padding-block: var(--sp-3);
-  border-bottom: 1px solid var(--c-line);
-}
-
-.tableRow dt {
-  font-weight: 600;
-}
-
-.tableRow dd {
-  margin: 0;
-  color: var(--c-ink-soft);
-}
-
-.flightRow {
-  grid-template-columns: 4rem 4.5rem 1fr;
-  font-size: var(--fs-sm);
-}
-
-.flightDate {
-  font-weight: 600;
-}
-
-.flightCode {
-  color: var(--c-ink-soft);
-  font-variant-numeric: tabular-nums;
-}
-
-.notes {
-  display: grid;
-  gap: var(--sp-1);
-  margin-top: var(--sp-8);
-  padding-left: 1.1rem;
-  font-size: var(--fs-sm);
-  color: var(--c-ink-soft);
-}
-
-@media (min-width: 40rem) {
-  .tableRow {
-    grid-template-columns: 9rem 1fr;
+  .formCard {
+    padding: var(--sp-7);
   }
 }

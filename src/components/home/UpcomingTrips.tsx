@@ -1,9 +1,10 @@
 import Link from "next/link";
 import TripCard from "@/components/trips/TripCard";
-import { trips } from "@/data/trips";
+import { getUpcomingTrips } from "@/data/trips";
 import styles from "./UpcomingTrips.module.css";
 
 export default function UpcomingTrips() {
+  const trips = getUpcomingTrips();
   return (
     <section id="proximas-salidas" className={styles.section} aria-labelledby="salidas-titulo">
       <div className="container">

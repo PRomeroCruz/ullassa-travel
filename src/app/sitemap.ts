@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/data/site";
 import { packages } from "@/data/packages";
-import { trips } from "@/data/trips";
+import { getUpcomingTrips } from "@/data/trips";
 
 /**
  * Mapa del sitio para Google: se publica en /sitemap.xml.
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/condiciones-generales`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const tripPages: MetadataRoute.Sitemap = trips.map((trip) => ({
+  const tripPages: MetadataRoute.Sitemap = getUpcomingTrips().map((trip) => ({
     url: `${site.url}/viajes-de-autor/${trip.slug}`,
     changeFrequency: "weekly",
     priority: 0.8,
