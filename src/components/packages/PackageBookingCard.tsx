@@ -26,7 +26,8 @@ export default function PackageBookingCard({ pkg }: PackageBookingCardProps) {
         <p className={styles.status}>Viaje por libre</p>
 
         <p className={styles.price}>
-          <span className={styles.priceFrom}>desde</span> {from}
+          <span className={styles.priceFrom}>desde</span>
+          {from}
         </p>
         <p className={styles.priceNote}>por persona, con vuelos y tasas incluidos</p>
 

@@ -2,16 +2,17 @@
  * Tipos y validación del formulario, compartidos entre el navegador y el servidor.
  */
 
-export type FormKind = "contacto" | "medida";
+/** contacto: consulta general. medida: viaje a medida. viaje: apuntarse a un viaje en grupo. */
+export type FormKind = "contacto" | "medida" | "viaje";
 
 export type ContactPayload = {
   kind: FormKind;
   name: string;
   email: string;
   phone?: string;
-  /** Contacto: tema de la consulta. A medida: destino o destinos. */
+  /** Contacto: tema de la consulta. A medida: destino. Viaje: nombre del viaje. */
   subject?: string;
-  /** Solo "a medida" */
+  /** "A medida": fechas aproximadas. "Viaje": fecha de salida elegida. */
   dates?: string;
   travelers?: string;
   budget?: string;
@@ -33,7 +34,9 @@ export function validateContact(data: Partial<ContactPayload>): Record<string, s
   if (!data.email || !EMAIL_PATTERN.test(data.email.trim())) {
     errors.email = "Escribe un email válido, por ejemplo nombre@correo.com.";
   }
-  if (!data.message || data.message.trim().length < 10) {
+  // Para apuntarse a un viaje el mensaje es opcional; en el resto, obligatorio
+  const messageRequired = data.kind !== "viaje";
+  if (messageRequired && (!data.message || data.message.trim().length < 10)) {
     errors.message = "Cuéntanos un poco más (mínimo 10 caracteres).";
   }
   if (data.message && data.message.length > 4000) {

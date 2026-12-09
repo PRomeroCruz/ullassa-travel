@@ -3,12 +3,19 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { site } from "@/data/site";
-import { trips } from "@/data/trips";
 import { validateContact, type ContactPayload, type FormKind } from "@/lib/contact";
 import styles from "./ContactForm.module.css";
 
+type Option = { value: string; label: string };
+
 type ContactFormProps = {
   kind: FormKind;
+  /** Contacto: opciones del desplegable "Sobre qué nos escribes" (los viajes vienen del servidor). */
+  subjectOptions?: Option[];
+  /** Viaje: nombre del viaje al que se apunta. */
+  tripTitle?: string;
+  /** Viaje con varias salidas: fechas para elegir. */
+  departureOptions?: Option[];
 };
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -21,34 +28,50 @@ const BUDGETS = [
   "Aún no lo sé",
 ];
 
+const SUBMIT_LABEL: Record<FormKind, string> = {
+  contacto: "Enviar mensaje",
+  medida: "Enviar mi idea de viaje",
+  viaje: "Quiero que Eva me escriba",
+};
+
+const SUCCESS_TEXT: Record<FormKind, string> = {
+  contacto: "Gracias por escribirnos. Te responderemos personalmente lo antes posible.",
+  medida: "Gracias por contarnos tu idea. Te responderemos personalmente lo antes posible.",
+  viaje: "Gracias. Eva te escribirá personalmente para que habléis del viaje. Esto todavía no es una reserva.",
+};
+
 /**
- * Formulario reutilizable para Contacto y Viajes a medida.
+ * Formulario reutilizable: contacto, viajes a medida y "apuntarme" a un viaje.
  * Valida en el navegador y en el servidor con las mismas reglas (src/lib/contact.ts).
  */
-export default function ContactForm({ kind }: ContactFormProps) {
+export default function ContactForm({
+  kind,
+  subjectOptions = [],
+  tripTitle,
+  departureOptions = [],
+}: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState("");
-
-  const isCustom = kind === "medida";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const field = (name: string) => String(formData.get(name) ?? "");
 
     const payload: ContactPayload = {
       kind,
-      name: String(formData.get("name") ?? ""),
-      email: String(formData.get("email") ?? ""),
-      phone: String(formData.get("phone") ?? ""),
-      subject: String(formData.get("subject") ?? ""),
-      dates: String(formData.get("dates") ?? ""),
-      travelers: String(formData.get("travelers") ?? ""),
-      budget: String(formData.get("budget") ?? ""),
-      message: String(formData.get("message") ?? ""),
+      name: field("name"),
+      email: field("email"),
+      phone: field("phone"),
+      subject: kind === "viaje" ? tripTitle : field("subject"),
+      dates: field("dates"),
+      travelers: field("travelers"),
+      budget: field("budget"),
+      message: field("message"),
       privacy: formData.get("privacy") === "on",
-      website: String(formData.get("website") ?? ""),
+      website: field("website"),
     };
 
     const clientErrors = validateContact(payload);
@@ -88,9 +111,7 @@ export default function ContactForm({ kind }: ContactFormProps) {
     return (
       <div className={styles.success} role="status">
         <p className={styles.successTitle}>Mensaje enviado</p>
-        <p>
-          Gracias por escribirnos. Te responderemos personalmente lo antes posible.
-        </p>
+        <p>{SUCCESS_TEXT[kind]}</p>
         <button type="button" className={styles.link} onClick={() => setStatus("idle")}>
           Enviar otro mensaje
         </button>
@@ -98,6 +119,8 @@ export default function ContactForm({ kind }: ContactFormProps) {
     );
   }
 
+  const id = (name: string) => `${kind}-${name}`;
+  const errorId = (name: string) => (errors[name] ? `${kind}-${name}-error` : undefined);
   const fieldError = (name: string) =>
     errors[name] ? (
       <p id={`${kind}-${name}-error`} className={styles.error}>
@@ -105,33 +128,31 @@ export default function ContactForm({ kind }: ContactFormProps) {
       </p>
     ) : null;
 
-  const describedBy = (name: string) => (errors[name] ? `${kind}-${name}-error` : undefined);
-
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
       <div className={styles.row}>
         <div className={styles.field}>
-          <label htmlFor={`${kind}-name`}>Nombre</label>
+          <label htmlFor={id("name")}>Nombre</label>
           <input
-            id={`${kind}-name`}
+            id={id("name")}
             name="name"
             autoComplete="name"
             required
             aria-invalid={Boolean(errors.name)}
-            aria-describedby={describedBy("name")}
+            aria-describedby={errorId("name")}
           />
           {fieldError("name")}
         </div>
         <div className={styles.field}>
-          <label htmlFor={`${kind}-email`}>Email</label>
+          <label htmlFor={id("email")}>Email</label>
           <input
-            id={`${kind}-email`}
+            id={id("email")}
             name="email"
             type="email"
             autoComplete="email"
             required
             aria-invalid={Boolean(errors.email)}
-            aria-describedby={describedBy("email")}
+            aria-describedby={errorId("email")}
           />
           {fieldError("email")}
         </div>
@@ -139,29 +160,27 @@ export default function ContactForm({ kind }: ContactFormProps) {
 
       <div className={styles.row}>
         <div className={styles.field}>
-          <label htmlFor={`${kind}-phone`}>
+          <label htmlFor={id("phone")}>
             Teléfono <span className={styles.optional}>(opcional)</span>
           </label>
-          <input id={`${kind}-phone`} name="phone" type="tel" autoComplete="tel" />
+          <input id={id("phone")} name="phone" type="tel" autoComplete="tel" />
         </div>
 
-        {isCustom ? (
+        {kind === "medida" && (
           <div className={styles.field}>
-            <label htmlFor={`${kind}-subject`}>¿A dónde te gustaría ir?</label>
-            <input
-              id={`${kind}-subject`}
-              name="subject"
-              placeholder="Japón, Costa Rica, aún no lo sé…"
-            />
+            <label htmlFor={id("subject")}>¿A dónde te gustaría ir?</label>
+            <input id={id("subject")} name="subject" placeholder="Japón, Costa Rica, aún no lo sé…" />
           </div>
-        ) : (
+        )}
+
+        {kind === "contacto" && (
           <div className={styles.field}>
-            <label htmlFor={`${kind}-subject`}>Sobre qué nos escribes</label>
-            <select id={`${kind}-subject`} name="subject" defaultValue="">
+            <label htmlFor={id("subject")}>Sobre qué nos escribes</label>
+            <select id={id("subject")} name="subject" defaultValue="">
               <option value="">Elige una opción</option>
-              {trips.map((trip) => (
-                <option key={trip.slug} value={trip.title}>
-                  {trip.destination}: {trip.subtitle}
+              {subjectOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
                 </option>
               ))}
               <option value="Viaje a medida">Un viaje a medida</option>
@@ -169,26 +188,42 @@ export default function ContactForm({ kind }: ContactFormProps) {
             </select>
           </div>
         )}
+
+        {kind === "viaje" && (
+          <div className={styles.field}>
+            <label htmlFor={id("travelers")}>¿Cuántas personas?</label>
+            <input id={id("travelers")} name="travelers" inputMode="numeric" placeholder="1" />
+          </div>
+        )}
       </div>
 
-      {isCustom && (
+      {kind === "viaje" && departureOptions.length > 1 && (
+        <div className={styles.field}>
+          <label htmlFor={id("dates")}>¿Qué salida te interesa?</label>
+          <select id={id("dates")} name="dates" defaultValue="">
+            <option value="">Aún no lo sé</option>
+            {departureOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {kind === "medida" && (
         <div className={styles.row3}>
           <div className={styles.field}>
-            <label htmlFor={`${kind}-dates`}>Fechas aproximadas</label>
-            <input id={`${kind}-dates`} name="dates" placeholder="Agosto de 2027" />
+            <label htmlFor={id("dates")}>Fechas aproximadas</label>
+            <input id={id("dates")} name="dates" placeholder="Agosto de 2027" />
           </div>
           <div className={styles.field}>
-            <label htmlFor={`${kind}-travelers`}>Viajeros</label>
-            <input
-              id={`${kind}-travelers`}
-              name="travelers"
-              inputMode="numeric"
-              placeholder="2 adultos"
-            />
+            <label htmlFor={id("travelers")}>Viajeros</label>
+            <input id={id("travelers")} name="travelers" placeholder="2 adultos" />
           </div>
           <div className={styles.field}>
-            <label htmlFor={`${kind}-budget`}>Presupuesto por persona</label>
-            <select id={`${kind}-budget`} name="budget" defaultValue="">
+            <label htmlFor={id("budget")}>Presupuesto por persona</label>
+            <select id={id("budget")} name="budget" defaultValue="">
               <option value="">Elige</option>
               {BUDGETS.map((budget) => (
                 <option key={budget}>{budget}</option>
@@ -199,40 +234,46 @@ export default function ContactForm({ kind }: ContactFormProps) {
       )}
 
       <div className={styles.field}>
-        <label htmlFor={`${kind}-message`}>
-          {isCustom ? "Cuéntanos cómo imaginas el viaje" : "Mensaje"}
+        <label htmlFor={id("message")}>
+          {kind === "medida" && "Cuéntanos cómo imaginas el viaje"}
+          {kind === "contacto" && "Mensaje"}
+          {kind === "viaje" && (
+            <>
+              ¿Algo que quieras contarle a Eva? <span className={styles.optional}>(opcional)</span>
+            </>
+          )}
         </label>
         <textarea
-          id={`${kind}-message`}
+          id={id("message")}
           name="message"
-          rows={6}
-          required
+          rows={kind === "viaje" ? 3 : 6}
+          required={kind !== "viaje"}
           placeholder={
-            isCustom
+            kind === "medida"
               ? "Qué os apetece vivir, ritmo, tipo de alojamiento, si viajáis con niños…"
               : undefined
           }
           aria-invalid={Boolean(errors.message)}
-          aria-describedby={describedBy("message")}
+          aria-describedby={errorId("message")}
         />
         {fieldError("message")}
       </div>
 
       {/* Campo trampa para bots: oculto a personas y lectores de pantalla */}
       <div className={styles.trap} aria-hidden="true">
-        <label htmlFor={`${kind}-website`}>No rellenes este campo</label>
-        <input id={`${kind}-website`} name="website" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={id("website")}>No rellenes este campo</label>
+        <input id={id("website")} name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className={styles.checkbox}>
         <input
-          id={`${kind}-privacy`}
+          id={id("privacy")}
           name="privacy"
           type="checkbox"
           aria-invalid={Boolean(errors.privacy)}
-          aria-describedby={describedBy("privacy")}
+          aria-describedby={errorId("privacy")}
         />
-        <label htmlFor={`${kind}-privacy`}>
+        <label htmlFor={id("privacy")}>
           He leído y acepto la{" "}
           <Link href="/politica-de-privacidad" target="_blank">
             política de privacidad
@@ -256,7 +297,7 @@ export default function ContactForm({ kind }: ContactFormProps) {
       )}
 
       <button type="submit" className={styles.submit} disabled={status === "sending"}>
-        {status === "sending" ? "Enviando…" : isCustom ? "Enviar mi idea de viaje" : "Enviar mensaje"}
+        {status === "sending" ? "Enviando…" : SUBMIT_LABEL[kind]}
       </button>
     </form>
   );

@@ -36,22 +36,25 @@ export async function POST(request: Request) {
     );
   }
 
-  const isCustom = data.kind === "medida";
-  const subject = isCustom
-    ? `Viaje a medida: ${data.subject || "destino por decidir"} (${data.name})`
-    : `Consulta web: ${data.subject || "general"} (${data.name})`;
+  const subjects: Record<string, string> = {
+    medida: `Viaje a medida: ${data.subject || "destino por decidir"} (${data.name})`,
+    viaje: `Quiere apuntarse: ${data.subject} (${data.name})`,
+    contacto: `Consulta web: ${data.subject || "general"} (${data.name})`,
+  };
+  const subject = subjects[data.kind ?? "contacto"] ?? subjects.contacto;
+  const subjectLabel = { medida: "Destino", viaje: "Viaje", contacto: "Asunto" }[data.kind ?? "contacto"];
 
   const optional = (label: string, value?: string) => (value ? [`${label}: ${value}`] : []);
   const lines = [
     `Nombre: ${data.name}`,
     `Email: ${data.email}`,
     ...optional("Teléfono", data.phone),
-    ...optional(isCustom ? "Destino" : "Asunto", data.subject),
-    ...optional("Fechas aproximadas", data.dates),
+    ...optional(subjectLabel ?? "Asunto", data.subject),
+    ...optional(data.kind === "viaje" ? "Salida" : "Fechas aproximadas", data.dates),
     ...optional("Viajeros", data.travelers),
     ...optional("Presupuesto por persona", data.budget),
     "",
-    data.message ?? "",
+    data.message || "(Sin mensaje)",
   ];
 
   const response = await fetch("https://api.resend.com/emails", {
