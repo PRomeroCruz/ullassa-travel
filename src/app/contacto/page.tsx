@@ -4,6 +4,7 @@ import Faq from "@/components/home/Faq";
 import SocialIcon from "@/components/icons/SocialIcon";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { site } from "@/data/site";
+import { getAvailablePackages } from "@/data/packages";
 import { getUpcomingTrips } from "@/data/trips";
 import styles from "./page.module.css";
 
@@ -103,10 +104,16 @@ export default function ContactPage() {
             <h2 className={styles.formTitle}>Envíanos un mensaje</h2>
             <ContactForm
               kind="contacto"
-              subjectOptions={getUpcomingTrips().map((trip) => ({
-                value: trip.title,
-                label: `${trip.destination}: ${trip.subtitle}`,
-              }))}
+              subjectOptions={[
+                ...getUpcomingTrips().map((trip) => ({
+                  value: trip.title,
+                  label: `${trip.destination}: ${trip.subtitle}`,
+                })),
+                ...getAvailablePackages().map((pkg) => ({
+                  value: pkg.title ?? pkg.destination,
+                  label: `${pkg.title ?? pkg.destination} (escapada)`,
+                })),
+              ]}
             />
           </div>
         </div>

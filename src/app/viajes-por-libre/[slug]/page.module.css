@@ -13,6 +13,13 @@
   letter-spacing: -0.025em;
 }
 
+/* Títulos largos ("Navidad en las Antillas") más contenidos */
+.titleLong {
+  max-width: 16ch;
+  font-size: clamp(2.6rem, 1.4rem + 4.4vw, 5.2rem);
+  line-height: 1;
+}
+
 .subtitle {
   font-family: var(--ff-display), Georgia, serif;
   font-size: var(--fs-lg);
@@ -72,6 +79,69 @@
   color: var(--c-brand);
   font-size: 0.75rem;
   font-weight: 700;
+}
+
+.note {
+  max-width: 60ch;
+  margin-top: var(--sp-4);
+  color: var(--c-ink-soft);
+}
+
+.expired {
+  margin-bottom: var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
+  border-left: 3px solid var(--c-accent);
+  border-radius: var(--radius-sm);
+  background: rgb(212 154 42 / 0.1);
+}
+
+/* Ruta del crucero: puertos en fila, unidos por una línea */
+.ports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-2);
+  list-style: none;
+}
+
+.port {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+  font-weight: 600;
+}
+
+.port::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--c-accent);
+}
+
+.port + .port {
+  position: relative;
+  margin-left: var(--sp-4);
+}
+
+.port + .port::after {
+  content: "";
+  position: absolute;
+  right: 100%;
+  width: var(--sp-5);
+  border-top: 1px dashed var(--c-ink-soft);
+}
+
+.notes {
+  display: grid;
+  gap: var(--sp-1);
+  margin-top: var(--sp-5);
+  padding-left: 1.1rem;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-soft);
 }
 
 .small {

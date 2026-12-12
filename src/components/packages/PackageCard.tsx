@@ -20,12 +20,12 @@ export default function PackageCard({ pkg, headingLevel = "h3" }: PackageCardPro
           src={pkg.image}
           alt=""
           fill
-          sizes="(min-width: 48rem) 33vw, 90vw"
+          sizes="(min-width: 64rem) 25vw, (min-width: 48rem) 45vw, 90vw"
           className={styles.image}
           style={{ objectPosition: pkg.imagePosition }}
         />
       )}
-      <p className={styles.season}>{pkg.season}</p>
+      <p className={styles.season}>{pkg.tag ? `${pkg.tag}. ${pkg.season}` : pkg.season}</p>
       <Heading className={styles.name}>
         <Link href={`/viajes-por-libre/${pkg.slug}`} className={styles.link}>
           {pkg.destination}
@@ -38,7 +38,8 @@ export default function PackageCard({ pkg, headingLevel = "h3" }: PackageCardPro
           {pkg.days} días, {pkg.nights} noches
         </p>
         <p className={styles.price}>
-          <span className={styles.from}>desde</span> {formatPrice(lowestPrice(pkg))}
+          {pkg.priceIsFrom !== false && <span className={styles.from}>desde </span>}
+          {formatPrice(lowestPrice(pkg))}
         </p>
       </div>
     </article>

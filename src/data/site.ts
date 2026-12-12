@@ -48,7 +48,7 @@ export const site = {
 
 /** Enlaces del menú principal (además de "Viajes de autor", que tiene desplegable). */
 export const mainNav: NavItem[] = [
-  { label: "Por libre", href: "/viajes-por-libre" },
+  { label: "Escapadas", href: "/viajes-por-libre" },
   { label: "Viajes a medida", href: "/viajes-a-medida" },
   { label: "Sobre mí", href: "/sobre-mi" },
 ];

@@ -1,22 +1,25 @@
 import Link from "next/link";
 import PackageCard from "@/components/packages/PackageCard";
-import { packages } from "@/data/packages";
+import { getAvailablePackages } from "@/data/packages";
 import styles from "./FreeTrips.module.css";
 
-/** Viajes por libre en la portada: vuelo + hotel + traslados. */
+/** Escapadas en la portada: viajes por libre, cruceros y paquetes. */
 export default function FreeTrips() {
+  const packages = getAvailablePackages();
+  if (packages.length === 0) return null;
+
   return (
     <section className={styles.section} aria-labelledby="libre-titulo">
       <div className="container">
         <div className={styles.head}>
           <h2 id="libre-titulo" className={styles.title}>
-            También por libre
+            Escapadas
           </h2>
           <p className={styles.intro}>
-            Una semana con vuelo, hotel y traslados resueltos. Tú eliges fechas, aeropuerto y hotel.
+            Viajes por libre, cruceros y paquetes con lo importante resuelto. Sin grupo y a tu ritmo.
           </p>
           <Link href="/viajes-por-libre" className={styles.all}>
-            Ver viajes por libre
+            Ver todas las escapadas
           </Link>
         </div>
         <ul className={styles.grid}>

@@ -15,29 +15,6 @@
   color: var(--c-ink-soft);
 }
 
-.included {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-5);
-  margin-top: var(--sp-6);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-}
-
-.included li {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-}
-
-.included li::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--c-accent);
-}
-
 .list {
   padding-bottom: var(--sp-9);
 }
@@ -74,9 +51,9 @@
   color: rgb(255 255 255 / 0.78);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 40rem) {
   .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
   }
 }
 

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/data/site";
-import { packages } from "@/data/packages";
+import { getAvailablePackages } from "@/data/packages";
 import { getUpcomingTrips } from "@/data/trips";
 
 /**
@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  const packagePages: MetadataRoute.Sitemap = packages.map((pkg) => ({
+  const packagePages: MetadataRoute.Sitemap = getAvailablePackages().map((pkg) => ({
     url: `${site.url}/viajes-por-libre/${pkg.slug}`,
     changeFrequency: "weekly",
     priority: 0.7,

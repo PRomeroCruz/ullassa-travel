@@ -2,42 +2,34 @@ import type { Metadata } from "next";
 import PackageCard from "@/components/packages/PackageCard";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import ButtonLink from "@/components/ui/ButtonLink";
-import { packages } from "@/data/packages";
+import { getAvailablePackages } from "@/data/packages";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Viajes por libre",
-  description: `Vuelo, hotel y traslados a ${packages.map((pkg) => pkg.destination).join(", ")}. Tú eliges las fechas y el hotel; nosotros lo organizamos.`,
+  title: "Escapadas: viajes por libre, cruceros y paquetes",
+  description: `Escapadas a ${getAvailablePackages()
+    .map((pkg) => pkg.destination)
+    .join(", ")}: vuelos, alojamiento y traslados resueltos, sin grupo.`,
   alternates: { canonical: "/viajes-por-libre" },
 };
 
-const included = [
-  "Vuelos con maleta facturada",
-  "Hotel a elegir",
-  "Traslados aeropuerto–hotel",
-  "Seguro de viaje",
-];
 
 export default function PackagesPage() {
+  const packages = getAvailablePackages();
   return (
     <>
       <section className={styles.header}>
         <div className="container">
-          <Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Viajes por libre" }]} />
-          <h1 className={styles.title}>Viajes por libre</h1>
+          <Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Escapadas" }]} />
+          <h1 className={styles.title}>Escapadas</h1>
           <p className={styles.lead}>
-            Escapadas de una semana con lo importante resuelto. Tú eliges las fechas, el aeropuerto
-            de salida y el hotel; nosotros nos ocupamos del resto.
+            Viajes por libre, cruceros y paquetes con lo importante resuelto: vuelos, alojamiento y
+            traslados. Sin grupo y a tu ritmo; tú eliges y nosotros nos ocupamos del resto.
           </p>
-          <ul className={styles.included} aria-label="Qué incluyen">
-            {included.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
         </div>
       </section>
 
-      <section className={styles.list} aria-label="Destinos por libre">
+      <section className={styles.list} aria-label="Escapadas disponibles">
         <div className="container">
           <ul className={styles.grid}>
             {packages.map((pkg) => (

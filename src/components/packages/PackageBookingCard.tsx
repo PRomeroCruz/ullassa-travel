@@ -7,33 +7,40 @@ import styles from "@/components/trips/BookingCard.module.css";
 
 type PackageBookingCardProps = {
   pkg: TravelPackage;
+  /** Ya no se puede reservar: solo se ofrece preguntar por otras fechas. */
+  expired?: boolean;
 };
 
 function consultMailto(pkg: TravelPackage): string {
-  const subject = `Consulta: ${pkg.destination} por libre`;
-  const body = `Hola, Eva:\n\nMe interesa el viaje por libre a ${pkg.destination}.\n\nFechas aproximadas:\nAeropuerto de salida:\nNúmero de personas:\nHotel que me interesa:\n\nGracias.`;
+  const name = pkg.title ?? pkg.destination;
+  const subject = `Consulta: ${name}`;
+  const body = `Hola, Eva:\n\nMe interesa "${name}" (${pkg.season}).\n\nFechas que me interesan:\n${pkg.airports ? "Aeropuerto de salida:\n" : ""}Número de personas:\n\nGracias.`;
   return `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-/** Tarjeta de consulta para los viajes por libre: lateral en escritorio y barra inferior en móvil. */
-export default function PackageBookingCard({ pkg }: PackageBookingCardProps) {
-  const from = formatPrice(lowestPrice(pkg));
+/** Tarjeta de consulta de una escapada: lateral en escritorio y barra inferior en móvil. */
+export default function PackageBookingCard({ pkg, expired = false }: PackageBookingCardProps) {
+  const price = formatPrice(lowestPrice(pkg));
+  const isFrom = pkg.priceIsFrom !== false;
   const mailto = consultMailto(pkg);
+  const isCruise = Boolean(pkg.route);
 
   return (
     <>
       <div className={styles.card}>
-        <p className={styles.status}>Viaje por libre</p>
+        <p className={`${styles.status} ${expired ? styles.statusFull : ""}`}>
+          {expired ? "Ya no disponible" : (pkg.tag ?? "Viaje por libre")}
+        </p>
 
         <p className={styles.price}>
-          <span className={styles.priceFrom}>desde</span>
-          {from}
+          {isFrom && <span className={styles.priceFrom}>desde</span>}
+          {price}
         </p>
-        <p className={styles.priceNote}>por persona, con vuelos y tasas incluidos</p>
+        <p className={styles.priceNote}>{pkg.priceNote ?? "por persona, con vuelos y tasas incluidos"}</p>
 
         <dl className={styles.details}>
           <div>
-            <dt>Temporada</dt>
+            <dt>Fechas</dt>
             <dd>{pkg.season}</dd>
           </div>
           <div>
@@ -43,19 +50,29 @@ export default function PackageBookingCard({ pkg }: PackageBookingCardProps) {
             </dd>
           </div>
           <div>
-            <dt>Vuelos</dt>
-            <dd>{pkg.airline.replace("Vuelos ", "")}</dd>
+            <dt>{isCruise ? "Barco" : "Vuelos"}</dt>
+            <dd>{pkg.transport}</dd>
           </div>
-          <div>
-            <dt>Salidas desde</dt>
-            <dd>{pkg.airports.length} aeropuertos</dd>
-          </div>
+          {pkg.board && (
+            <div>
+              <dt>Régimen</dt>
+              <dd>{pkg.board}</dd>
+            </div>
+          )}
+          {pkg.airports && pkg.airports.length > 1 && (
+            <div>
+              <dt>Salidas desde</dt>
+              <dd>{pkg.airports.length} aeropuertos</dd>
+            </div>
+          )}
         </dl>
 
         <div className={styles.actions}>
-          <a href={mailto} className={styles.primary}>
-            Consultar mis fechas
-          </a>
+          {!expired && (
+            <a href={mailto} className={styles.primary}>
+              Consultar disponibilidad
+            </a>
+          )}
           <a
             href={site.contact.whatsapp}
             target="_blank"
@@ -63,26 +80,31 @@ export default function PackageBookingCard({ pkg }: PackageBookingCardProps) {
             className={styles.secondary}
           >
             <SocialIcon name="whatsapp" className={styles.icon} />
-            Preguntar por WhatsApp
+            {expired ? "Preguntar por otras fechas" : "Preguntar por WhatsApp"}
           </a>
         </div>
 
         <p className={styles.footnote}>
-          Dinos tus fechas, aeropuerto y hotel, y te confirmamos el precio final. Precios sujetos a
-          cambios y disponibilidad.
+          {pkg.departureInfo ? `${pkg.departureInfo}. ` : ""}Te confirmamos el precio final para
+          tus fechas. Precios sujetos a cambios y disponibilidad.
         </p>
       </div>
 
       {/* Barra fija inferior en móvil */}
-      <div className={styles.bar}>
-        <div>
-          <p className={styles.barPrice}>desde {from}</p>
-          <p className={styles.barDates}>{pkg.season}</p>
+      {!expired && (
+        <div className={styles.bar}>
+          <div>
+            <p className={styles.barPrice}>
+              {isFrom && "desde "}
+              {price}
+            </p>
+            <p className={styles.barDates}>{pkg.season}</p>
+          </div>
+          <a href={mailto} className={styles.primary}>
+            Consultar
+          </a>
         </div>
-        <a href={mailto} className={styles.primary}>
-          Consultar
-        </a>
-      </div>
+      )}
     </>
   );
 }

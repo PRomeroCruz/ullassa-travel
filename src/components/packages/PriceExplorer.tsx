@@ -1,43 +1,59 @@
 "use client";
 
 import { useState } from "react";
-import { BOARD_LABEL, lowestPrice, type Airport, type TravelPackage } from "@/data/packages";
+import type { Airport, PackageHotel } from "@/data/packages";
 import { formatPrice } from "@/lib/format";
 import styles from "./PriceExplorer.module.css";
 
 type PriceExplorerProps = {
-  pkg: TravelPackage;
+  /** Identificador único para el grupo de botones de aeropuerto. */
+  id: string;
+  airports: Airport[];
+  hotels: PackageHotel[];
 };
+
+const BOARD_LABEL: Record<PackageHotel["board"], string> = {
+  SA: "Solo alojamiento",
+  AD: "Alojamiento y desayuno",
+};
+
+/** Precio más bajo de la tabla, para un aeropuerto o para todos. */
+function cheapest(hotels: PackageHotel[], airport?: Airport): number {
+  const values = hotels.flatMap((hotel) =>
+    airport ? [hotel.prices[airport]] : Object.values(hotel.prices),
+  );
+  return Math.min(...values.filter((value): value is number => typeof value === "number"));
+}
 
 /**
  * Elige tu aeropuerto de salida y ve los hoteles ordenados de más barato a más caro.
  * Debajo, la tabla completa para quien quiera compararlo todo.
  */
-export default function PriceExplorer({ pkg }: PriceExplorerProps) {
+export default function PriceExplorer({ id, airports, hotels }: PriceExplorerProps) {
   // Por defecto, el aeropuerto con el precio más bajo
-  const cheapestAirport = pkg.airports.reduce((best, airport) =>
-    lowestPrice(pkg, airport) < lowestPrice(pkg, best) ? airport : best,
+  const cheapestAirport = airports.reduce((best, airport) =>
+    cheapest(hotels, airport) < cheapest(hotels, best) ? airport : best,
   );
   const [airport, setAirport] = useState<Airport>(cheapestAirport);
 
-  const rows = pkg.hotels
+  const rows = hotels
     .map((hotel) => ({ ...hotel, price: hotel.prices[airport] }))
     .filter((hotel): hotel is typeof hotel & { price: number } => typeof hotel.price === "number")
     .sort((a, b) => a.price - b.price);
 
   const best = rows[0]?.price;
-  const overallBest = lowestPrice(pkg);
+  const overallBest = cheapest(hotels);
 
   return (
     <div className={styles.explorer}>
       <fieldset className={styles.airports}>
         <legend className={styles.legend}>¿Desde dónde sales?</legend>
         <div className={styles.chips}>
-          {pkg.airports.map((option) => (
+          {airports.map((option) => (
             <label key={option} className={styles.chip}>
               <input
                 type="radio"
-                name={`aeropuerto-${pkg.slug}`}
+                name={`aeropuerto-${id}`}
                 value={option}
                 checked={airport === option}
                 onChange={() => setAirport(option)}
@@ -74,7 +90,7 @@ export default function PriceExplorer({ pkg }: PriceExplorerProps) {
               <tr>
                 <th scope="col">Hotel</th>
                 <th scope="col">Régimen</th>
-                {pkg.airports.map((option) => (
+                {airports.map((option) => (
                   <th key={option} scope="col">
                     {option}
                   </th>
@@ -82,13 +98,13 @@ export default function PriceExplorer({ pkg }: PriceExplorerProps) {
               </tr>
             </thead>
             <tbody>
-              {pkg.hotels.map((hotel) => (
+              {hotels.map((hotel) => (
                 <tr key={hotel.name}>
                   <th scope="row">{hotel.name}</th>
                   <td>
                     <abbr title={BOARD_LABEL[hotel.board]}>{hotel.board}</abbr>
                   </td>
-                  {pkg.airports.map((option) => {
+                  {airports.map((option) => {
                     const value = hotel.prices[option];
                     return (
                       <td key={option} className={value === overallBest ? styles.cellBest : ""}>
