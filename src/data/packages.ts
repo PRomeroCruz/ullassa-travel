@@ -88,6 +88,12 @@ export const packages: TravelPackage[] = [
       "Consulta disponibilidad, precio y condiciones de vuelos y traslados en avión o autobús, así como ofertas compatibles.",
       "Tarifa sujeta a disponibilidad. Seguro de viaje aparte.",
     ],
+    image: "/images/por-libre/antillas-islote.webp",
+    imageCredit: "Golden Pearvilla",
+    gallery: [
+      { src: "/images/por-libre/antillas/bahia-veleros.webp", alt: "Bahía del Caribe con veleros fondeados al atardecer", width: 1600, height: 1200, credit: "Rick Jamison" },
+      { src: "/images/por-libre/antillas/atardecer.webp", alt: "Atardecer en una playa tropical de arena dorada", width: 1600, height: 1064, credit: "Sean Oulashin" },
+    ],
   },
   {
     slug: "zanzibar",
@@ -114,6 +120,13 @@ export const packages: TravelPackage[] = [
     notes: [
       "Precio desde por persona en habitación doble, para determinadas salidas.",
       "Tarifa dinámica, sujeta a cambios y disponibilidad.",
+    ],
+    image: "/images/por-libre/zanzibar-playa.webp",
+    imageCredit: "Mulberry Digital",
+    gallery: [
+      { src: "/images/por-libre/zanzibar/ngalawa.webp", alt: "Pescadores con una barca de vela tradicional en la orilla", width: 1600, height: 1064, credit: "Crispin Jones" },
+      { src: "/images/por-libre/zanzibar/hamaca.webp", alt: "Hamaca entre palmeras frente al mar turquesa", width: 1600, height: 1066, credit: "Danai Tsoutreli" },
+      { src: "/images/por-libre/zanzibar/playa-barcas.webp", alt: "Playa con sombrillas de paja y barcas de pescadores en el agua", width: 1200, height: 1600, credit: "Olga Budko" },
     ],
   },
   {
