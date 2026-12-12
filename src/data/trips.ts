@@ -1,4 +1,5 @@
 import { formatDateRange } from "@/lib/format";
+import { todayInSpain } from "@/lib/dates";
 
 /**
  * Viajes de autor. Datos sacados de la web actual de Ullassa Travel.
@@ -612,11 +613,6 @@ export const trips: Trip[] = [
     ],
   },
 ];
-
-/** Fecha de hoy en España, en formato AAAA-MM-DD. */
-function todayInSpain(): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
-}
 
 /** true si el viaje ya ha terminado. */
 export function isPastTrip(trip: Trip, today = todayInSpain()): boolean {

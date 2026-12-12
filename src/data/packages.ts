@@ -1,8 +1,9 @@
 import type { GalleryImage } from "@/data/trips";
+import { todayInSpain } from "@/lib/dates";
 
 /**
- * Viajes por libre: vuelo + hotel + traslados, sin grupo ni fechas cerradas.
- * Precios por persona en euros, sacados de los carteles de Ullassa (enero–junio 2027).
+ * Escapadas: viajes por libre (vuelo + hotel + traslados), cruceros y paquetes,
+ * sin grupo ni acompañante. Precios por persona en euros, de los carteles de Ullassa.
  */
 
 export type Airport = "Barcelona" | "Bilbao" | "Madrid" | "Málaga" | "Sevilla" | "Valencia";
@@ -18,15 +19,37 @@ export type PackageHotel = {
 export type TravelPackage = {
   slug: string;
   destination: string;
+  /** Título largo para la ficha (si no, se usa el destino). */
+  title?: string;
   subtitle: string;
+  /** Etiqueta del cartel: "Salida especial de Navidad", "Escapada de primavera"… */
+  tag?: string;
+  /** Texto de fechas: "Enero–junio 2027", "21–28 diciembre 2026"… */
   season: string;
+  /** Último día en que se puede reservar (AAAA-MM-DD). Al día siguiente desaparece de la web. */
+  bookableUntil: string;
   days: number;
   nights: number;
-  airline: string;
-  airports: Airport[];
+  /** Vuelos o barco, tal como se muestra en los datos clave. */
+  transport: string;
+  /** Régimen: "Todo incluido", "Paquete de bebidas Easy"… */
+  board?: string;
+  /** Detalle de salidas: "Lunes, viernes y domingos desde Madrid". */
+  departureInfo?: string;
+  /** Aeropuertos de salida, si el precio cambia según el aeropuerto. */
+  airports?: Airport[];
   intro: string;
   included: string[];
-  hotels: PackageHotel[];
+  /** Puertos o paradas, en orden (cruceros). */
+  route?: string[];
+  /** Tabla de precios por hotel y aeropuerto. Si falta, se usa priceFrom. */
+  hotels?: PackageHotel[];
+  priceFrom?: number;
+  /** false si el precio del cartel es cerrado (no "desde"). */
+  priceIsFrom?: boolean;
+  /** Aclaración del precio: "por persona en habitación doble"… */
+  priceNote?: string;
+  notes?: string[];
   /** Foto, dentro de /public. Si falta, la tarjeta usa el fondo de marca. */
   image?: string;
   imagePosition?: string;
@@ -34,12 +57,65 @@ export type TravelPackage = {
   gallery?: GalleryImage[];
 };
 
-export const BOARD_LABEL: Record<PackageHotel["board"], string> = {
-  SA: "Solo alojamiento",
-  AD: "Alojamiento y desayuno",
-};
-
 export const packages: TravelPackage[] = [
+  {
+    slug: "navidad-antillas",
+    destination: "Antillas",
+    title: "Navidad en las Antillas",
+    subtitle: "Crucero de Navidad por el Caribe",
+    tag: "Salida especial de Navidad",
+    season: "21–28 diciembre 2026",
+    bookableUntil: "2026-12-20",
+    days: 8,
+    nights: 7,
+    transport: "Crucero MSC Opera",
+    board: "Paquete de bebidas Easy",
+    departureInfo: "Salida en lunes desde La Romana (República Dominicana)",
+    intro:
+      "Una Navidad diferente navegando por el Caribe a bordo del MSC Opera. Embarque en La Romana y siete noches entre islas: Isla Catalina, la bahía de Samaná, Virgin Gorda, Saint Kitts y Sint Maarten.",
+    route: ["La Romana", "Isla Catalina", "Bahía de Samaná", "Virgin Gorda", "Basseterre", "Philipsburg"],
+    included: [
+      "7 noches de crucero en camarote interior Bella",
+      "Tasas portuarias",
+      "Cuota de servicio de hotel obligatoria",
+      "Paquete de bebidas Easy",
+    ],
+    priceFrom: 980,
+    priceIsFrom: false,
+    priceNote: "por persona en camarote interior Bella, ocupación doble",
+    notes: [
+      "En camarotes de ocupación múltiple, la selección de bebidas se aplica a todos los ocupantes.",
+      "Consulta disponibilidad, precio y condiciones de vuelos y traslados en avión o autobús, así como ofertas compatibles.",
+      "Tarifa sujeta a disponibilidad. Seguro de viaje aparte.",
+    ],
+  },
+  {
+    slug: "zanzibar",
+    destination: "Zanzíbar",
+    subtitle: "Iberostar Selection Zanzibar 5*",
+    tag: "Escapada de primavera",
+    season: "Marzo y abril 2027",
+    bookableUntil: "2027-04-30",
+    days: 9,
+    nights: 7,
+    transport: "Qatar Airways desde Madrid",
+    board: "Todo incluido",
+    departureInfo: "Salidas garantizadas desde Madrid: lunes, viernes y domingos",
+    intro:
+      "Playas de arena blanca y aguas turquesa en el océano Índico, con siete noches en un resort de 5 estrellas en régimen de todo incluido. Vuelos desde Madrid, traslados y seguro de viaje ya resueltos.",
+    included: [
+      "Vuelos desde Madrid con Qatar Airways y tasas de aeropuerto",
+      "7 noches en el Iberostar Selection Zanzibar 5* en régimen de todo incluido",
+      "Traslados",
+      "Seguro de viaje",
+    ],
+    priceFrom: 1950,
+    priceNote: "por persona en habitación doble",
+    notes: [
+      "Precio desde por persona en habitación doble, para determinadas salidas.",
+      "Tarifa dinámica, sujeta a cambios y disponibilidad.",
+    ],
+  },
   {
     slug: "azores",
     destination: "Azores",
@@ -51,10 +127,12 @@ export const packages: TravelPackage[] = [
       { src: "/images/por-libre/azores/costa-volcanica.webp", alt: "Costa volcánica de Azores con prados verdes junto al mar", width: 1600, height: 1066, credit: "Damir Babacic" },
     ],
     subtitle: "São Miguel, Portugal",
+    tag: "Viaje por libre",
     season: "Enero–junio 2027",
+    bookableUntil: "2027-06-30",
     days: 8,
     nights: 7,
-    airline: "Vuelos TAP vía Lisboa",
+    transport: "TAP vía Lisboa",
     airports: ["Barcelona", "Bilbao", "Madrid", "Málaga", "Sevilla", "Valencia"],
     intro:
       "Lagos volcánicos, cascadas y naturaleza en estado puro en la isla de São Miguel. Tú eliges las fechas y el hotel; nosotros nos ocupamos de vuelos, alojamiento y traslados.",
@@ -88,10 +166,12 @@ export const packages: TravelPackage[] = [
       { src: "/images/por-libre/madeira/funchal.webp", alt: "Funchal vista desde el mar", width: 1066, height: 1600, credit: "Rumman Amin" },
     ],
     subtitle: "Portugal",
+    tag: "Viaje por libre",
     season: "Enero–junio 2027",
+    bookableUntil: "2027-06-30",
     days: 8,
     nights: 7,
-    airline: "Vuelos TAP vía Lisboa",
+    transport: "TAP vía Lisboa",
     airports: ["Barcelona", "Bilbao", "Málaga", "Sevilla", "Valencia"],
     intro:
       "Montañas sobre el mar, senderos entre nubes y el encanto de Funchal. Un viaje por libre con todo lo importante resuelto: vuelos, hotel y traslados.",
@@ -124,10 +204,12 @@ export const packages: TravelPackage[] = [
       { src: "/images/por-libre/cabo-verde/playa-palmera.webp", alt: "Playa de arena blanca con palmeras y mar turquesa", width: 1200, height: 1600, credit: "Victor Svistunov" },
     ],
     subtitle: "Playas del Atlántico",
+    tag: "Viaje por libre",
     season: "Enero–junio 2027",
+    bookableUntil: "2027-06-30",
     days: 8,
     nights: 7,
-    airline: "Vuelos TAP vía Lisboa",
+    transport: "TAP vía Lisboa",
     airports: ["Barcelona", "Bilbao", "Madrid", "Málaga", "Sevilla", "Valencia"],
     intro:
       "Sol, aguas turquesa y ritmo isleño frente al Atlántico. Elige entre hoteles de 3 a 5 estrellas y te organizamos vuelos, alojamiento y traslados.",
@@ -151,12 +233,25 @@ export const packages: TravelPackage[] = [
   },
 ];
 
-/** Precio más bajo de un paquete, en cualquier hotel y aeropuerto ("desde"). */
+/** Precio más bajo ("desde"): el mínimo de la tabla de hoteles, o el precio fijo del cartel. */
 export function lowestPrice(pkg: TravelPackage, airport?: Airport): number {
+  if (!pkg.hotels) return pkg.priceFrom ?? 0;
   const values = pkg.hotels.flatMap((hotel) =>
     airport ? [hotel.prices[airport]] : Object.values(hotel.prices),
   );
   return Math.min(...values.filter((value): value is number => typeof value === "number"));
+}
+
+export function isExpiredPackage(pkg: TravelPackage, today = todayInSpain()): boolean {
+  return pkg.bookableUntil < today;
+}
+
+/** Escapadas que aún se pueden reservar, de la que antes caduca a la que más dura. */
+export function getAvailablePackages(): TravelPackage[] {
+  const today = todayInSpain();
+  return packages
+    .filter((pkg) => !isExpiredPackage(pkg, today))
+    .sort((a, b) => a.bookableUntil.localeCompare(b.bookableUntil));
 }
 
 export function getPackage(slug: string): TravelPackage | undefined {
